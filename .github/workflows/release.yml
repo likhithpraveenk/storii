@@ -43,7 +43,10 @@ jobs:
           EOF
 
       - name: Build Signed APKs
-        run: flutter build apk --release --split-per-abi --no-pub
+        run: |
+          flutter build apk --release --split-per-abi --target-platform=android-arm64 --no-pub
+          flutter build apk --release --split-per-abi --target-platform=android-arm --no-pub
+          flutter build apk --release --split-per-abi --target-platform=android-x64 --no-pub
 
       - name: Remove Keystore
         if: always()
