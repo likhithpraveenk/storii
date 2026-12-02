@@ -697,5 +697,37 @@
   "equalizerPresetFlat": "Flach",
   "equalizerPresetVocal": "Stimme",
   "equalizerPresetWarm": "Warm",
-  "equalizerPresetWhisper": "Sanfte Stimme"
+  "equalizerPresetWhisper": "Sanfte Stimme",
+  "progressPercentComplete": "{percent}% abgeschlossen",
+  "@progressPercentComplete": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "equalizerPresetClarity": "Klar",
+  "equalizerPresetDialogueFocus": "Dialog Fokus",
+  "equalizerPresetCinematic": "Cineastisch",
+  "equalizerPresetOldRecording": "Alte Aufnahme",
+  "equalizerPresetPhoneSpeaker": "Telefonlautsprecher",
+  "notSupported": "Auf diesem Gerät nicht unterstützt",
+  "loudnessBoost": "Lautstärke boost",
+  "widgetRebind": "Zuordnung ändern",
+  "nowPlaying": "Aktuelle Wiedergabe",
+  "doNotShowTipAgain": "Diesen Tipp nicht erneut anzeigen",
+  "resetTips": "Tipps zurücksetzen",
+  "resetTipsSubtitle": "Ausgeblendete Tipps erneut anzeigen",
+  "gotIt": "Verstanden",
+  "coverImage": "Titelbild",
+  "entries": "{count} Einträge",
+  "@entries": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "freeUpSpace": "Speicherplatz freigeben",
+  "appSettings": "App Einstellungen"
 }
