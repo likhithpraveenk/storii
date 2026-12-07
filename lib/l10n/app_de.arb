@@ -731,7 +731,7 @@
   "freeUpSpace": "Speicherplatz freigeben",
   "appSettings": "App Einstellungen",
   "equalizerPresetSibilanceTame": "Abschwächen von S-Lauten",
-  "equalizerQualityNote": "Audioqualitätsverbesserungen sind vom Gerät und Lautsprechern bzw. Kopfhörern abhängig",
+  "equalizerQualityNote": "Verbesserung der Audioqualität hängt von deinem Gerät ab",
   "widgetTapToBind": "Anklicken, um Widget zu verbinden",
   "widgetUnbound": "Nicht Verbunden",
   "widgetBindingTipTitle": "Ihr Widget verbinden",
