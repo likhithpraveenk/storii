@@ -38,12 +38,12 @@ class DownloadBadge extends ConsumerWidget {
         ? scheme.errorContainer
         : isNeutral
         ? scheme.surfaceContainerHighest
-        : scheme.primaryContainer;
+        : scheme.primaryFixedDim;
     final contentColor = isError
         ? scheme.onErrorContainer
         : isNeutral
         ? scheme.onSurfaceVariant
-        : scheme.onPrimaryContainer;
+        : scheme.onPrimaryFixed;
     final iconColor = fillColor ? contentColor : baseColor;
 
     final iconData = switch (downloadStatus) {
