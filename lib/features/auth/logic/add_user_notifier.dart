@@ -63,6 +63,7 @@ class AddUserNotifier extends _$AddUserNotifier {
 
   Future<void> loginWithOIDC(Uri url) async {
     state = state.copyWith(status: .loading);
+    final link = ref.keepAlive();
     try {
       await ensureLocalNetworkAccess(url);
       final response = await _performOidcFlow(url);
@@ -80,6 +81,7 @@ class AddUserNotifier extends _$AddUserNotifier {
       state = state.copyWith(status: .error, message: error.localizedMessage);
     } finally {
       _oidcCompleter = null;
+      link.close();
     }
   }
 
