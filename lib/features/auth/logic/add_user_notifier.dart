@@ -63,8 +63,6 @@ class AddUserNotifier extends _$AddUserNotifier {
 
   Future<void> loginWithOIDC(Uri url) async {
     state = state.copyWith(status: .loading);
-    // The flow outlives the app going to background and coming back via the
-    // redirect; don't let autoDispose tear the notifier down in between.
     final link = ref.keepAlive();
     try {
       await ensureLocalNetworkAccess(url);
