@@ -47,11 +47,7 @@ class MyApp extends ConsumerWidget {
       darkTheme: darkTheme,
       routerConfig: router,
       title: appName,
-      // TODO: waiting for flutter hot-fix version which includes https://github.com/flutter/flutter/pull/197319
-      localizationsDelegates: const [
-        AppLocalizations.delegate,
-        ...GlobalMaterialLocalizations.delegates,
-      ],
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
       localeResolutionCallback: (locale, supported) =>
           supported.findBestMatch(locale),
