@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/2.0.0/).
 
 ## [Unreleased]
 
+### Fixed
+
+- OIDC login issue
+
 ## [v0.14.1] - 2026-12-08
 
 ### Changed
