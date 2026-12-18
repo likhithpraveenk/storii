@@ -45,7 +45,7 @@ class EpisodeMetadataSheet extends ConsumerWidget {
       _RowData(
         l10n.bitrate,
         episode.audioFile.bitRate != null
-            ? '${episode.audioFile.bitRate} kbps'
+            ? formatBitrate(episode.audioFile.bitRate)
             : null,
       ),
       _RowData(l10n.channels, episode.audioFile.channels?.toString()),
