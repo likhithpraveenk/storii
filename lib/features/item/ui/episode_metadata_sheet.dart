@@ -6,6 +6,7 @@ import 'package:storii/app/providers/settings_provider.dart';
 import 'package:storii/features/item/ui/download_info_labels.dart';
 import 'package:storii/shared/helpers/extensions.dart';
 import 'package:storii/shared/helpers/helpers.dart';
+import 'package:storii/shared/widgets/html_text.dart';
 
 class EpisodeMetadataSheet extends ConsumerWidget {
   const new({super.key, required this.episode});
@@ -105,7 +106,7 @@ class EpisodeMetadataSheet extends ConsumerWidget {
                 ),
               ),
               const SizedBox(height: 8),
-              Text(description, style: theme.textTheme.bodyMedium),
+              HtmlText(data: description, style: theme.textTheme.bodyMedium),
             ],
           ],
         ),

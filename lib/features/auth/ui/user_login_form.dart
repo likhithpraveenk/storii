@@ -5,8 +5,8 @@ import 'package:storii/app/config/abs_urls.dart';
 import 'package:storii/app/config/constants.dart';
 import 'package:storii/app/init.dart';
 import 'package:storii/features/auth/logic/add_user_notifier.dart';
-import 'package:storii/shared/helpers/helpers.dart';
 import 'package:storii/shared/widgets/app_buttons.dart';
+import 'package:storii/shared/widgets/html_text.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 class UserLoginForm extends ConsumerStatefulWidget {
@@ -73,12 +73,11 @@ class _UserLoginFormState extends ConsumerState<UserLoginForm> {
       child: Column(
         children: [
           if (customMessage != null && customMessage.isNotEmpty) ...[
-            Text(
-              cleanHtml(customMessage),
+            HtmlText(
+              data: customMessage,
               style: textTheme.bodySmall?.copyWith(
                 color: scheme.onSurfaceVariant,
               ),
-              textAlign: .center,
             ),
             const SizedBox(height: 16),
           ],

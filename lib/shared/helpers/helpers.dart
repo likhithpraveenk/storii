@@ -4,14 +4,6 @@ import 'package:storii/app/config/constants.dart';
 import 'package:storii/app/init.dart';
 import 'package:url_launcher/url_launcher.dart';
 
-String cleanHtml(String data) {
-  return data
-      .replaceAll(RegExp(r'<\/?(p|div|br\s?\/?)>'), '\n')
-      .replaceAll(RegExp(r'<\/?(b|i|strong|em|span|u|a|li)[^>]*>'), '')
-      .replaceAll(RegExp(r'\n{3,}'), '\n\n')
-      .trim();
-}
-
 String formatBytes(int? bytes, {bool useBinary = true}) {
   if (bytes == null) return '-';
 
