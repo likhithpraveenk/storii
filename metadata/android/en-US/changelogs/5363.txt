@@ -1,0 +1,3 @@
+Fixed:
+- blank screen when going to home after logging in
+- player controls now match the playing media's colors
