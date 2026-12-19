@@ -20,18 +20,17 @@ class DownloadsScreen extends ConsumerStatefulWidget {
 
 class _DownloadsScreenState extends ConsumerState<DownloadsScreen> {
   final _scrollController = ScrollController();
+  late final scrollNotifier = ref.read(scrollControllersProvider.notifier);
 
   @override
   void initState() {
     super.initState();
-    ref
-        .read(scrollControllersProvider.notifier)
-        .register(.downloads, _scrollController);
+    scrollNotifier.register(.downloads, _scrollController);
   }
 
   @override
   void dispose() {
-    ref.read(scrollControllersProvider.notifier).unregister(.downloads);
+    scrollNotifier.unregister(.downloads);
     _scrollController.dispose();
     super.dispose();
   }

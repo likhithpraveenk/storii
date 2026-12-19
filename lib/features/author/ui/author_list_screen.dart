@@ -26,18 +26,17 @@ class AuthorListScreen extends ConsumerStatefulWidget {
 
 class _AuthorListScreenState extends ConsumerState<AuthorListScreen> {
   final _scrollController = ScrollController();
+  late final scrollNotifier = ref.read(scrollControllersProvider.notifier);
 
   @override
   void initState() {
     super.initState();
-    ref
-        .read(scrollControllersProvider.notifier)
-        .register(.authors, _scrollController);
+    scrollNotifier.register(.authors, _scrollController);
   }
 
   @override
   void dispose() {
-    ref.read(scrollControllersProvider.notifier).unregister(.authors);
+    scrollNotifier.unregister(.authors);
     _scrollController.dispose();
     super.dispose();
   }

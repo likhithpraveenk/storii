@@ -30,18 +30,17 @@ class HomeScreen extends ConsumerStatefulWidget {
 
 class _HomeScreenState extends ConsumerState<HomeScreen> {
   final _scrollController = ScrollController();
+  late final scrollNotifier = ref.read(scrollControllersProvider.notifier);
 
   @override
   void initState() {
     super.initState();
-    ref
-        .read(scrollControllersProvider.notifier)
-        .register(.home, _scrollController);
+    scrollNotifier.register(.home, _scrollController);
   }
 
   @override
   void dispose() {
-    ref.read(scrollControllersProvider.notifier).unregister(.home);
+    scrollNotifier.unregister(.home);
     _scrollController.dispose();
     super.dispose();
   }
