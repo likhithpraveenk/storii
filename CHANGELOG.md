@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/2.0.0/).
 
 ## [Unreleased]
 
+## [v0.14.2] - 2026-12-19
+
 ### Added
 
 - html renderer for book/episode description
@@ -924,7 +926,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/2.0.0/).
 - Custom fonts support
 - Dynamic theme support
 
-[Unreleased]: https://github.com/likhithpraveenk/storii/compare/v0.14.1...HEAD
+[Unreleased]: https://github.com/likhithpraveenk/storii/compare/v0.14.2...HEAD
+[v0.14.2]: https://github.com/likhithpraveenk/storii/compare/v0.14.1...v0.14.2
 [v0.14.1]: https://github.com/likhithpraveenk/storii/compare/v0.14.0...v0.14.1
 [v0.14.0]: https://github.com/likhithpraveenk/storii/compare/v0.13.5...v0.14.0
 [v0.13.5]: https://github.com/likhithpraveenk/storii/compare/v0.13.4...v0.13.5
