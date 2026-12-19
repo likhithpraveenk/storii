@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:storii/app/init.dart';
+import 'package:storii/app/providers/nav_providers.dart';
 import 'package:storii/app/providers/settings_provider.dart';
 import 'package:storii/features/downloads/logic/downloads_provider.dart';
 import 'package:storii/features/downloads/ui/download_sort_sheet.dart';
@@ -18,23 +19,21 @@ class DownloadsScreen extends ConsumerStatefulWidget {
 }
 
 class _DownloadsScreenState extends ConsumerState<DownloadsScreen> {
-  final _searchController = TextEditingController();
-  bool _searching = false;
+  final _scrollController = ScrollController();
+
+  @override
+  void initState() {
+    super.initState();
+    ref
+        .read(scrollControllersProvider.notifier)
+        .register(.downloads, _scrollController);
+  }
 
   @override
   void dispose() {
-    _searchController.dispose();
+    ref.read(scrollControllersProvider.notifier).unregister(.downloads);
+    _scrollController.dispose();
     super.dispose();
-  }
-
-  void _toggleSearch() {
-    setState(() {
-      _searching = !_searching;
-      if (!_searching) {
-        _searchController.clear();
-        ref.read(downloadSearchQueryProvider.notifier).set('');
-      }
-    });
   }
 
   @override
@@ -44,36 +43,22 @@ class _DownloadsScreenState extends ConsumerState<DownloadsScreen> {
     final isListView = ref.watch(
       libraryDisplayModeProvider.select((s) => s == .listView),
     );
+    final isSearching = ref.watch(downloadSearchOpenProvider);
+
     return Scaffold(
       appBar: AppBar(
-        title: _searching
-            ? Material(
-                type: .transparency,
-                child: Padding(
-                  padding: const .only(left: 16, right: 4),
-                  child: TextField(
-                    autofocus: true,
-                    controller: _searchController,
-                    onChanged: ref
-                        .read(downloadSearchQueryProvider.notifier)
-                        .set,
-                    decoration: InputDecoration(
-                      hint: Text(
-                        l10n.search,
-                        style: theme.textTheme.titleSmall,
-                      ),
-                      border: .none,
-                    ),
-                  ),
-                ),
-              )
+        title: isSearching
+            ? const _DownloadSearchField()
             : Text(l10n.downloads, style: theme.textTheme.titleLarge),
-        titleSpacing: _searching ? 0 : theme.appBarTheme.titleSpacing,
+        titleSpacing: isSearching ? 0 : theme.appBarTheme.titleSpacing,
         actions: [
           IconButton(
-            icon: Icon(_searching ? Icons.close : Icons.search),
-            tooltip: l10n.search,
-            onPressed: _toggleSearch,
+            icon: Icon(isSearching ? Icons.close : Icons.search),
+            tooltip: isSearching ? l10n.cancel : l10n.search,
+            onPressed: () {
+              ref.read(downloadSearchOpenProvider.notifier).toggle();
+              ref.read(downloadSearchQueryProvider.notifier).set('');
+            },
           ),
           IconButton(
             icon: const Icon(Icons.sort),
@@ -87,8 +72,41 @@ class _DownloadsScreenState extends ConsumerState<DownloadsScreen> {
         ],
       ),
       body: isListView
-          ? ItemsListView(items, showPlay: true)
-          : ItemsGridView(items, showPlay: true),
+          ? ItemsListView(
+              items,
+              scrollController: _scrollController,
+              showPlay: true,
+            )
+          : ItemsGridView(
+              items,
+              scrollController: _scrollController,
+              showPlay: true,
+            ),
+    );
+  }
+}
+
+class _DownloadSearchField extends ConsumerWidget {
+  const new();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    return Material(
+      type: .transparency,
+      child: Padding(
+        padding: const .only(left: 16, right: 4),
+        child: TextField(
+          autofocus: true,
+          onChanged: ref.read(downloadSearchQueryProvider.notifier).set,
+          decoration: InputDecoration(
+            hint: Text(
+              l10n.search,
+              style: Theme.of(context).textTheme.titleSmall,
+            ),
+            border: .none,
+          ),
+        ),
+      ),
     );
   }
 }

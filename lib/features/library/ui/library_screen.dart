@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:storii/app/providers/nav_providers.dart';
 import 'package:storii/app/providers/settings_provider.dart';
 import 'package:storii/features/library/logic/library_items_provider.dart';
 import 'package:storii/features/library/ui/items_grid_view.dart';
@@ -26,10 +27,14 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
   void initState() {
     super.initState();
     _scrollController.addListener(_onScroll);
+    ref
+        .read(scrollControllersProvider.notifier)
+        .register(.library, _scrollController);
   }
 
   @override
   void dispose() {
+    ref.read(scrollControllersProvider.notifier).unregister(.library);
     _scrollController.removeListener(_onScroll);
     _scrollController.dispose();
     super.dispose();

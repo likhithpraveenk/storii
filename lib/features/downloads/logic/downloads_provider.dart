@@ -54,6 +54,14 @@ class DownloadSearchQuery extends _$DownloadSearchQuery {
 }
 
 @riverpod
+class DownloadSearchOpen extends _$DownloadSearchOpen {
+  @override
+  bool build() => false;
+
+  void toggle() => state = !state;
+}
+
+@riverpod
 DownloadItem? downloadItem(Ref ref, String libraryItemId, [String? episodeId]) {
   final key = mediaItemIdKey(libraryItemId, episodeId);
   return ref.watch(downloadsProvider.select((m) => m.value?[key]));

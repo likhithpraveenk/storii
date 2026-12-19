@@ -4,10 +4,16 @@ import 'package:storii/app/providers/nav_providers.dart';
 import 'package:storii/app/providers/settings_provider.dart';
 
 class NavBar extends ConsumerWidget {
-  const new({required this.currentIndex, required this.onTap, super.key});
+  const new({
+    required this.currentIndex,
+    required this.onTap,
+    this.onSameIndexTap,
+    super.key,
+  });
 
   final int currentIndex;
   final void Function(int) onTap;
+  final void Function(int)? onSameIndexTap;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -23,7 +29,10 @@ class NavBar extends ConsumerWidget {
         backgroundColor: scheme.surface,
         labelBehavior: labelBehavior,
         onDestinationSelected: (index) {
-          if (index == currentIndex) return;
+          if (index == currentIndex) {
+            onSameIndexTap?.call(index);
+            return;
+          }
           onTap(index);
         },
         destinations: [

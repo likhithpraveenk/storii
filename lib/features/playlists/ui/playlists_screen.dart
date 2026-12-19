@@ -27,7 +27,16 @@ class _PlaylistsScreenState extends ConsumerState<PlaylistsScreen> {
   final _scrollController = ScrollController();
 
   @override
+  void initState() {
+    super.initState();
+    ref
+        .read(scrollControllersProvider.notifier)
+        .register(.playlists, _scrollController);
+  }
+
+  @override
   void dispose() {
+    ref.read(scrollControllersProvider.notifier).unregister(.playlists);
     _scrollController.dispose();
     super.dispose();
   }

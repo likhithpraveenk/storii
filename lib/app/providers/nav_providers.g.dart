@@ -135,3 +135,71 @@ final class StartupRouteProvider
 }
 
 String _$startupRouteHash() => r'd84495fb07bd1cab99b657859bceb579f07d3f31';
+
+@ProviderFor(ScrollControllersNotifier)
+final scrollControllersProvider = ScrollControllersNotifierProvider._();
+
+final class ScrollControllersNotifierProvider
+    extends
+        $NotifierProvider<
+          ScrollControllersNotifier,
+          Map<NavTarget, ScrollController>
+        > {
+  ScrollControllersNotifierProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'scrollControllersProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$scrollControllersNotifierHash();
+
+  @$internal
+  @override
+  ScrollControllersNotifier create() => ScrollControllersNotifier();
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(Map<NavTarget, ScrollController> value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<Map<NavTarget, ScrollController>>(
+        value,
+      ),
+    );
+  }
+}
+
+String _$scrollControllersNotifierHash() =>
+    r'570d512db0e89ae0bf2e8acfd48f05a99bfac9af';
+
+abstract class _$ScrollControllersNotifier
+    extends $Notifier<Map<NavTarget, ScrollController>> {
+  Map<NavTarget, ScrollController> build();
+  @$mustCallSuper
+  @override
+  WhenComplete runBuild() {
+    final ref =
+        this.ref
+            as $Ref<
+              Map<NavTarget, ScrollController>,
+              Map<NavTarget, ScrollController>
+            >;
+    final element =
+        ref.element
+            as $ClassProviderElement<
+              AnyNotifier<
+                Map<NavTarget, ScrollController>,
+                Map<NavTarget, ScrollController>
+              >,
+              Map<NavTarget, ScrollController>,
+              Object?,
+              Object?
+            >;
+    return element.handleCreate(ref, build);
+  }
+}

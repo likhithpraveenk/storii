@@ -5,12 +5,15 @@ import 'package:material_ui/material_ui.dart';
 import 'package:storii/app/config/constants.dart';
 import 'package:storii/app/config/keys.dart';
 import 'package:storii/app/config/nav_targets.dart';
+import 'package:storii/app/config/router.dart';
 import 'package:storii/app/providers/nav_providers.dart';
 import 'package:storii/app/providers/settings_provider.dart';
+import 'package:storii/features/downloads/logic/downloads_provider.dart';
 import 'package:storii/features/player/logic/player_providers.dart';
 import 'package:storii/features/player/ui/player_screen.dart';
 import 'package:storii/shared/helpers/extensions.dart';
 import 'package:storii/shared/widgets/nav_bar.dart';
+import 'package:storii/shared/widgets/screen_options.dart';
 
 class ShellScaffold extends ConsumerWidget {
   const new({required this.navigationShell, super.key});
@@ -124,9 +127,52 @@ class _ShellBottomBar extends ConsumerWidget {
                 initialLocation: branchIndex == navigationShell.currentIndex,
               );
             },
+            onSameIndexTap: (i) {
+              final index = i < navTargets.length ? i : 0;
+              final target = navTargets[index];
+              final branchIndex = target.shellIndex;
+              final currentPath = GoRouter.of(context).state.matchedLocation;
+
+              if (currentPath != target.item.route.path) {
+                navigationShell.goBranch(branchIndex, initialLocation: true);
+                return;
+              }
+
+              final controller = ref.read(scrollControllersProvider)[target];
+              if (controller != null &&
+                  controller.hasClients &&
+                  controller.offset > 0) {
+                controller.animateTo(
+                  0,
+                  duration: kDurationMd,
+                  curve: kCurveDecelerate,
+                );
+                return;
+              }
+
+              return _handleSecondaryAction(context, ref, target);
+            },
           ),
         ),
       ),
     );
+  }
+
+  void _handleSecondaryAction(
+    BuildContext context,
+    WidgetRef ref,
+    NavTarget target,
+  ) {
+    return switch (target) {
+      .home ||
+      .latest ||
+      .collections ||
+      .playlists => context.push(AppRoute.search.path),
+      .library => showScreenOptionsSheet(context, .library),
+      .series => showScreenOptionsSheet(context, .series),
+      .authors => showScreenOptionsSheet(context, .authors),
+      .downloads => ref.read(downloadSearchOpenProvider.notifier).toggle(),
+      .more => context.push(AppRoute.settings.path),
+    };
   }
 }
