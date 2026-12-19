@@ -150,15 +150,16 @@ class _HistoryRow extends ConsumerWidget {
               mainAxisAlignment: .center,
               crossAxisAlignment: .start,
               children: [
-                Text(
-                  title ?? l10n.noTitle,
-                  style: textTheme.bodyLarge?.copyWith(
-                    fontWeight: .w600,
-                    color: scheme.onSurface,
+                if (title != null)
+                  Text(
+                    title,
+                    style: textTheme.bodyLarge?.copyWith(
+                      fontWeight: .w600,
+                      color: scheme.onSurface,
+                    ),
+                    maxLines: 2,
+                    overflow: .ellipsis,
                   ),
-                  maxLines: 2,
-                  overflow: .ellipsis,
-                ),
                 Text(
                   lastListened,
                   style: textTheme.bodyMedium?.copyWith(

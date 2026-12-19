@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:storii/api/abs/abs_api.dart';
 import 'package:storii/app/init.dart';
+import 'package:storii/app/providers/nav_providers.dart';
 import 'package:storii/app/providers/settings_provider.dart';
 import 'package:storii/features/author/logic/authors_list_provider.dart';
 import 'package:storii/features/author/ui/author_card.dart';
@@ -27,7 +28,16 @@ class _AuthorListScreenState extends ConsumerState<AuthorListScreen> {
   final _scrollController = ScrollController();
 
   @override
+  void initState() {
+    super.initState();
+    ref
+        .read(scrollControllersProvider.notifier)
+        .register(.authors, _scrollController);
+  }
+
+  @override
   void dispose() {
+    ref.read(scrollControllersProvider.notifier).unregister(.authors);
     _scrollController.dispose();
     super.dispose();
   }

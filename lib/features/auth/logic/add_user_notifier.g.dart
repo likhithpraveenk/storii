@@ -41,7 +41,7 @@ final class AddUserNotifierProvider
   }
 }
 
-String _$addUserNotifierHash() => r'eed9ba09e6e5440b3991f6f7e7b58b686d13db31';
+String _$addUserNotifierHash() => r'3fb2b54ab578792ad75eef087d4c41a1e3cf04be';
 
 abstract class _$AddUserNotifier extends $Notifier<UserState> {
   UserState build();

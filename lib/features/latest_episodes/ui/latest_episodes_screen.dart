@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:storii/app/init.dart';
+import 'package:storii/app/providers/nav_providers.dart';
 import 'package:storii/app/providers/settings_provider.dart';
 import 'package:storii/features/latest_episodes/logic/recent_episodes_provider.dart';
 import 'package:storii/features/latest_episodes/ui/episode_list_item.dart';
@@ -23,7 +24,16 @@ class _LatestEpisodesScreenState extends ConsumerState<LatestEpisodesScreen> {
   final _scrollController = ScrollController();
 
   @override
+  void initState() {
+    super.initState();
+    ref
+        .read(scrollControllersProvider.notifier)
+        .register(.latest, _scrollController);
+  }
+
+  @override
   void dispose() {
+    ref.read(scrollControllersProvider.notifier).unregister(.latest);
     _scrollController.dispose();
     super.dispose();
   }

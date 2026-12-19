@@ -95,7 +95,7 @@ final class UserSettingsNotifierProvider
 }
 
 String _$userSettingsNotifierHash() =>
-    r'5a02ce723f0a68f0ceb4934fbbe42722d6c2f11e';
+    r'277f6036a16174bc08c37e802241b3506952b98e';
 
 abstract class _$UserSettingsNotifier extends $Notifier<UserSettings?> {
   UserSettings? build();
@@ -242,6 +242,9 @@ extension UserSettingsSetters on UserSettingsNotifier {
 
   Future<void> setNavTargets(List<NavTarget> value) =>
       _save(state?.copyWith(navTargets: value));
+
+  Future<void> setHiddenNavTargets(List<NavTarget> value) =>
+      _save(state?.copyWith(hiddenNavTargets: value));
 
   Future<void> setLibraryDisplayMode(DisplayMode value) =>
       _save(state?.copyWith(libraryDisplayMode: value));
@@ -502,6 +505,15 @@ final navTargetsProvider = Provider<List<NavTarget>>(
     ),
   ),
   name: 'navTargetsProvider',
+);
+
+final hiddenNavTargetsProvider = Provider<List<NavTarget>>(
+  (ref) => ref.watch(
+    userSettingsProvider.select(
+      (s) => s?.hiddenNavTargets ?? DefaultUserSettings.hiddenNavTargets,
+    ),
+  ),
+  name: 'hiddenNavTargetsProvider',
 );
 
 final libraryDisplayModeProvider = Provider<DisplayMode>(

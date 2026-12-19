@@ -1,3 +1,4 @@
+import 'package:material_ui/material_ui.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:storii/app/config/nav_targets.dart';
 import 'package:storii/app/providers/settings_provider.dart';
@@ -22,8 +23,11 @@ List<NavTarget> effectiveNavTargets(Ref ref) {
 List<NavTarget> remainingNavTargets(Ref ref) {
   final effective = ref.watch(effectiveNavTargetsProvider);
   final library = ref.watch(currentLibraryProvider);
+  final hidden = ref.watch(hiddenNavTargetsProvider);
 
-  final remaining = NavTarget.values.where((t) => !effective.contains(t));
+  final remaining = NavTarget.values
+      .where((t) => !effective.contains(t) && !hidden.contains(t))
+      .toList();
 
   if (library?.mediaType == .podcast) {
     return remaining
@@ -40,4 +44,18 @@ String startupRoute(Ref ref) {
   final effective = ref.watch(effectiveNavTargetsProvider);
   final target = effective.contains(startup) ? startup : NavTarget.home;
   return target.item.route.path;
+}
+
+@Riverpod(keepAlive: true)
+class ScrollControllersNotifier extends _$ScrollControllersNotifier {
+  @override
+  Map<NavTarget, ScrollController> build() => {};
+
+  void register(NavTarget target, ScrollController controller) {
+    Future.microtask(() => state = {...state, target: controller});
+  }
+
+  void unregister(NavTarget target) {
+    Future.microtask(() => state = Map.of(state)..remove(target));
+  }
 }

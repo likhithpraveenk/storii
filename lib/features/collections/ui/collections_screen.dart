@@ -27,7 +27,16 @@ class _CollectionsScreenState extends ConsumerState<CollectionsScreen> {
   final _scrollController = ScrollController();
 
   @override
+  void initState() {
+    super.initState();
+    ref
+        .read(scrollControllersProvider.notifier)
+        .register(.collections, _scrollController);
+  }
+
+  @override
   void dispose() {
+    ref.read(scrollControllersProvider.notifier).unregister(.collections);
     _scrollController.dispose();
     super.dispose();
   }

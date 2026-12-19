@@ -6,6 +6,19 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/2.0.0/).
 
 ## [Unreleased]
 
+### Added
+
+- html renderer for book/episode description
+- option to hide inactive nav targets from the More screen
+
+### Changed
+
+- bottom navbar re-tap scrolls to top or opens the tab's secondary action
+
+### Fixed
+
+- OIDC login issue
+
 ## [v0.14.1] - 2026-12-08
 
 ### Changed

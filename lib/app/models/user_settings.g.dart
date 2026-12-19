@@ -18,6 +18,11 @@ _UserSettings _$UserSettingsFromJson(
           ?.map((e) => $enumDecode(_$NavTargetEnumMap, e))
           .toList() ??
       DefaultUserSettings.navTargets,
+  hiddenNavTargets:
+      (json['hiddenNavTargets'] as List<dynamic>?)
+          ?.map((e) => $enumDecode(_$NavTargetEnumMap, e))
+          .toList() ??
+      DefaultUserSettings.hiddenNavTargets,
   libraryDisplayMode:
       $enumDecodeNullable(_$DisplayModeEnumMap, json['libraryDisplayMode']) ??
       DefaultUserSettings.libraryDisplayMode,
@@ -290,6 +295,9 @@ Map<String, dynamic> _$UserSettingsToJson(
   'userId': instance.userId,
   'currentLibrary': ?instance.currentLibrary?.toJson(),
   'navTargets': instance.navTargets.map((e) => _$NavTargetEnumMap[e]!).toList(),
+  'hiddenNavTargets': instance.hiddenNavTargets
+      .map((e) => _$NavTargetEnumMap[e]!)
+      .toList(),
   'libraryDisplayMode': _$DisplayModeEnumMap[instance.libraryDisplayMode]!,
   'collapseSeries': instance.collapseSeries,
   'seriesDisplayMode': _$DisplayModeEnumMap[instance.seriesDisplayMode]!,

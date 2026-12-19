@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:storii/api/abs/abs_api.dart';
 import 'package:storii/app/init.dart';
+import 'package:storii/app/providers/nav_providers.dart';
 import 'package:storii/app/providers/settings_provider.dart';
 import 'package:storii/app/providers/user_provider.dart';
 import 'package:storii/features/author/ui/author_card.dart';
@@ -20,11 +21,33 @@ import 'package:storii/shared/widgets/error_retry.dart';
 import 'package:storii/shared/widgets/scrollable_widget.dart';
 import 'package:storii/shared/widgets/skeleton.dart';
 
-class HomeScreen extends ConsumerWidget {
+class HomeScreen extends ConsumerStatefulWidget {
   const new({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<ConsumerStatefulWidget> createState() => _HomeScreenState();
+}
+
+class _HomeScreenState extends ConsumerState<HomeScreen> {
+  final _scrollController = ScrollController();
+
+  @override
+  void initState() {
+    super.initState();
+    ref
+        .read(scrollControllersProvider.notifier)
+        .register(.home, _scrollController);
+  }
+
+  @override
+  void dispose() {
+    ref.read(scrollControllersProvider.notifier).unregister(.home);
+    _scrollController.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final shelvesAsync = ref.watch(sortedShelvesProvider);
     final theme = Theme.of(context);
 
@@ -55,6 +78,7 @@ class HomeScreen extends ConsumerWidget {
             final seriesCardSize = ref.watch(stackedImagesCardMaxWidthProvider);
 
             return ListView.separated(
+              controller: _scrollController,
               padding: const .only(top: 8, bottom: 16),
               itemCount: shelves.length,
               separatorBuilder: (_, _) => const SizedBox(height: 16),

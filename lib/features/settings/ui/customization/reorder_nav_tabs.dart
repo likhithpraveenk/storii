@@ -38,6 +38,7 @@ class ReorderNavTabs extends ConsumerStatefulWidget {
 class _ReorderNavTabsState extends ConsumerState<ReorderNavTabs> {
   late List<NavTarget> _masterOrder;
   late Set<NavTarget> _activeDraft;
+  late Set<NavTarget> _hiddenDraft;
 
   @override
   void initState() {
@@ -51,6 +52,7 @@ class _ReorderNavTabsState extends ConsumerState<ReorderNavTabs> {
     ];
 
     _activeDraft = Set.from(initiallyActive);
+    _hiddenDraft = Set.from(ref.read(hiddenNavTargetsProvider));
   }
 
   void _onReorder(int oldIndex, int newIndex) {
@@ -66,7 +68,10 @@ class _ReorderNavTabsState extends ConsumerState<ReorderNavTabs> {
   }
 
   void _enable(NavTarget target) {
-    setState(() => _activeDraft.add(target));
+    setState(() {
+      _activeDraft.add(target);
+      _hiddenDraft.remove(target);
+    });
   }
 
   @override
@@ -132,28 +137,45 @@ class _ReorderNavTabsState extends ConsumerState<ReorderNavTabs> {
             },
           ),
         ),
-        Wrap(
-          spacing: 12,
-          children: [
-            ..._masterOrder
-                .where((t) => !_activeDraft.contains(t))
-                .map(
-                  (t) => TextButton(
-                    onPressed: () => _enable(t),
-                    child: Row(
-                      mainAxisSize: .min,
-                      children: [
-                        Icon(t.item.icon),
-                        const SizedBox(width: 4),
-                        Text(t.label),
-                        const SizedBox(width: 4),
-                        const Icon(Icons.add_circle),
-                      ],
-                    ),
-                  ),
-                ),
-          ],
+        Padding(
+          padding: const .symmetric(horizontal: 16),
+          child: Text(
+            l10n.settingsShowInMoreNote,
+            style: Theme.of(context).textTheme.bodySmall?.copyWith(
+              color: Theme.of(context).colorScheme.onSurfaceVariant,
+            ),
+          ),
         ),
+        ..._masterOrder
+            .where((t) => !_activeDraft.contains(t))
+            .map(
+              (t) => ListTile(
+                contentPadding: const .fromLTRB(24, 4, 24, 4),
+                visualDensity: .compact,
+                enabled: !_hiddenDraft.contains(t),
+                leading: Icon(t.item.selectedIcon),
+                title: Text(t.label),
+                trailing: Row(
+                  mainAxisSize: .min,
+                  children: [
+                    IconButton(
+                      icon: const Icon(Icons.add_circle),
+                      onPressed: () => _enable(t),
+                    ),
+                    Switch(
+                      value: !_hiddenDraft.contains(t),
+                      onChanged: (_) => setState(() {
+                        if (_hiddenDraft.contains(t)) {
+                          _hiddenDraft.remove(t);
+                        } else {
+                          _hiddenDraft.add(t);
+                        }
+                      }),
+                    ),
+                  ],
+                ),
+              ),
+            ),
         const SizedBox(height: 12),
         Padding(
           padding: const .symmetric(horizontal: 16),
@@ -167,6 +189,9 @@ class _ReorderNavTabsState extends ConsumerState<ReorderNavTabs> {
                 await ref
                     .read(userSettingsProvider.notifier)
                     .setNavTargets(finalOrder);
+                await ref
+                    .read(userSettingsProvider.notifier)
+                    .setHiddenNavTargets(_hiddenDraft.toList());
                 if (context.mounted) {
                   context.pop();
                 }

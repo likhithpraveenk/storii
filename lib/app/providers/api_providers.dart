@@ -8,6 +8,7 @@ import 'package:storii/app/logs/logs_interceptor.dart';
 import 'package:storii/app/models/user.dart';
 import 'package:storii/app/network/offline_cache_interceptor.dart';
 import 'package:storii/app/providers/connection_providers.dart';
+import 'package:storii/app/providers/device_info_provider.dart';
 import 'package:storii/app/providers/is_background_provider.dart';
 import 'package:storii/app/providers/settings_provider.dart';
 import 'package:storii/app/providers/token_provider.dart';
@@ -36,8 +37,7 @@ ApiClient apiClient(Ref ref, UserDomain user) {
   final apiClient = ApiClient(
     baseUrl: serverUrl,
     cancelToken: cancelToken,
-    headers: headers,
-    // TODO: user agent to all http requests
+    headers: {...?headers, 'User-Agent': ref.read(userAgentProvider)},
     interceptors: [
       LogsInterceptor(),
       OfflineCacheInterceptor(
@@ -77,7 +77,7 @@ AuthApi authApi(Ref ref, Uri baseUrl) {
   return AuthApi(
     BaseApiClient(
       baseUrl: baseUrl,
-      headers: headers,
+      headers: {...?headers, 'User-Agent': ref.read(userAgentProvider)},
       interceptors: [LogsInterceptor()],
     ),
   );

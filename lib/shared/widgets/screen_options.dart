@@ -7,7 +7,6 @@ import 'package:storii/app/init.dart';
 import 'package:storii/features/library/logic/active_library_provider.dart';
 import 'package:storii/features/library/logic/filter_data_provider.dart';
 import 'package:storii/features/library/logic/library_filters_provider.dart';
-import 'package:storii/shared/widgets/app_bottom_sheet.dart';
 import 'package:storii/shared/widgets/display_sheet.dart';
 import 'package:storii/shared/widgets/filters_sheet.dart';
 import 'package:storii/shared/widgets/sort_sheet.dart';
@@ -46,32 +45,38 @@ class ScreenOptionsButton extends StatelessWidget {
         },
       ),
       tooltip: l10n.filter,
-      onPressed: () {
-        final scaffoldContext = shellScaffoldKey.currentContext;
-        if (scaffoldContext == null) return;
-        showModalBottomSheet(
-          context: scaffoldContext,
-          useSafeArea: true,
-          isScrollControlled: true,
-          shape: const RoundedRectangleBorder(
-            borderRadius: .vertical(top: .circular(kRadiusXl)),
-          ),
-          builder: (_) => DraggableScrollableSheet(
-            maxChildSize: 0.95,
-            minChildSize: 0.4,
-            shouldCloseOnMinExtent: false,
-            expand: false,
-            builder: (context, controller) {
-              return DecoratedBox(
-                decoration: bottomSheetDecoration(context),
-                child: _ScreenOptionsSheet(screen, controller),
-              );
-            },
-          ),
-        );
-      },
+      onPressed: () => showScreenOptionsSheet(context, screen),
     );
   }
+}
+
+void showScreenOptionsSheet(BuildContext context, CurrentScreen screen) {
+  final scaffoldContext = shellScaffoldKey.currentContext ?? context;
+  showModalBottomSheet(
+    context: scaffoldContext,
+    useSafeArea: true,
+    isScrollControlled: true,
+    shape: const RoundedRectangleBorder(
+      borderRadius: .vertical(top: .circular(kRadiusXl)),
+    ),
+    builder: (_) => DraggableScrollableSheet(
+      maxChildSize: 0.95,
+      minChildSize: 0.4,
+      shouldCloseOnMinExtent: false,
+      expand: false,
+      builder: (context, controller) {
+        final scheme = Theme.of(context).colorScheme;
+        return Material(
+          color: scheme.surfaceContainerLowest,
+          shape: RoundedRectangleBorder(
+            borderRadius: const .vertical(top: .circular(kRadiusXl)),
+            side: .new(width: kBorderHairline, color: scheme.primary),
+          ),
+          child: _ScreenOptionsSheet(screen, controller),
+        );
+      },
+    ),
+  );
 }
 
 class _ScreenOptionsSheet extends ConsumerWidget {

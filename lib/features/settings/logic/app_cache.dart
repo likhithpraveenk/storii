@@ -46,17 +46,7 @@ class AppImageCacheManager extends DefaultCacheManager {
     if (await dir.exists()) await dir.delete(recursive: true);
   }
 
-  Future<int> sizeInBytes() async {
-    final dir = Directory(p.join((await getTemporaryDirectory()).path, _key));
-
-    if (!await dir.exists()) return 0;
-
-    int total = 0;
-    await for (final f in dir.list(recursive: true)) {
-      if (f is File) total += await f.length();
-    }
-    return total;
-  }
+  Future<int> sizeInBytes() async => getCacheSize();
 
   Future<Uint8List?> getCachedBytes(String url) async {
     await for (final response in getFileStream(url)) {

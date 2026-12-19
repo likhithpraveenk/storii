@@ -115,6 +115,59 @@ abstract class _$DownloadSearchQuery extends $Notifier<String> {
   }
 }
 
+@ProviderFor(DownloadSearchOpen)
+final downloadSearchOpenProvider = DownloadSearchOpenProvider._();
+
+final class DownloadSearchOpenProvider
+    extends $NotifierProvider<DownloadSearchOpen, bool> {
+  DownloadSearchOpenProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'downloadSearchOpenProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$downloadSearchOpenHash();
+
+  @$internal
+  @override
+  DownloadSearchOpen create() => DownloadSearchOpen();
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(bool value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<bool>(value),
+    );
+  }
+}
+
+String _$downloadSearchOpenHash() =>
+    r'a1111257148c734b1889a98109321f3db05e2ff1';
+
+abstract class _$DownloadSearchOpen extends $Notifier<bool> {
+  bool build();
+  @$mustCallSuper
+  @override
+  WhenComplete runBuild() {
+    final ref = this.ref as $Ref<bool, bool>;
+    final element =
+        ref.element
+            as $ClassProviderElement<
+              AnyNotifier<bool, bool>,
+              bool,
+              Object?,
+              Object?
+            >;
+    return element.handleCreate(ref, build);
+  }
+}
+
 @ProviderFor(downloadItem)
 final downloadItemProvider = DownloadItemFamily._();
 

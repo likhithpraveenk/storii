@@ -85,8 +85,9 @@ class ApiClient {
     if (refreshToken == null) return false;
 
     try {
-      final refreshDio = Dio(BaseOptions(baseUrl: baseUrl.toString()))
-        ..interceptors.addAll([...?interceptors]);
+      final refreshDio = Dio(
+        BaseOptions(baseUrl: baseUrl.toString(), headers: _dio.options.headers),
+      )..interceptors.addAll([...?interceptors]);
 
       final res = await refreshDio.post(
         ApiRoutes.authRefresh,

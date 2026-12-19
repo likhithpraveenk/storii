@@ -11,6 +11,7 @@ part 'user_settings.g.dart';
 class DefaultUserSettings {
   static const Library? currentLibrary = null;
   static const navTargets = defaultNavTargets;
+  static const hiddenNavTargets = <NavTarget>[];
   static const DisplayMode libraryDisplayMode = .comfortable;
   static const collapseSeries = false;
   static const DisplayMode seriesDisplayMode = .comfortable;
@@ -103,6 +104,9 @@ sealed class UserSettings with _$UserSettings {
     @Default(DefaultUserSettings.currentLibrary) Library? currentLibrary,
 
     @Default(DefaultUserSettings.navTargets) List<NavTarget> navTargets,
+
+    @Default(DefaultUserSettings.hiddenNavTargets)
+    List<NavTarget> hiddenNavTargets,
 
     @Default(DefaultUserSettings.libraryDisplayMode)
     DisplayMode libraryDisplayMode,

@@ -4,47 +4,31 @@ import 'package:storii/app/config/constants.dart';
 import 'package:storii/app/init.dart';
 import 'package:url_launcher/url_launcher.dart';
 
-String cleanHtml(String data) {
-  return data
-      .replaceAll(RegExp(r'<\/?(p|div|br\s?\/?)>'), '\n')
-      .replaceAll(RegExp(r'<\/?(b|i|strong|em|span|u|a|li)[^>]*>'), '')
-      .replaceAll(RegExp(r'\n{3,}'), '\n\n')
-      .trim();
+final _formatter = NumberFormat('#.#');
+
+const _kib = 1024, _mib = _kib * 1024, _gib = _mib * 1024;
+const _kb = 1000, _mb = _kb * 1000, _gb = _mb * 1000;
+
+const _binaryUnits = [(_gib, 'GiB'), (_mib, 'MiB'), (_kib, 'KiB')];
+const _decimalUnits = [(_gb, 'GB'), (_mb, 'MB'), (_kb, 'kB')];
+const _bitrateUnits = [(_gb, 'Gbps'), (_mb, 'Mbps'), (_kb, 'kbps')];
+
+String _formatValue(int value, List<(int, String)> units, String fallback) {
+  for (final (size, label) in units) {
+    if (value >= size) return '${_formatter.format(value / size)}$kNbsp$label';
+  }
+  return '$value$kNbsp$fallback';
 }
 
 String formatBytes(int? bytes, {bool useBinary = true}) {
   if (bytes == null) return '-';
-
-  const properUnits = [(1073741824, 'GB'), (1048576, 'MB'), (1024, 'KB')];
-  const uglyUnits = [(1000000000, 'GB'), (1000000, 'MB'), (1000, 'KB')];
-
-  final units = useBinary ? properUnits : uglyUnits;
-
-  final formatter = NumberFormat('###.#');
-
-  for (final (value, label) in units) {
-    if (bytes >= value) {
-      return '${formatter.format(bytes / value)}$kNbsp$label';
-    }
-  }
-
-  return '$bytes${kNbsp}B';
+  final units = useBinary ? _binaryUnits : _decimalUnits;
+  return _formatValue(bytes, units, 'B');
 }
 
 String formatBitrate(int? bitrate) {
   if (bitrate == null) return '-';
-
-  const units = [(1000000000, 'Gbps'), (1000000, 'Mbps'), (1000, 'kbps')];
-
-  final formatter = NumberFormat('###.#');
-
-  for (final (value, label) in units) {
-    if (bitrate >= value) {
-      return '${formatter.format(bitrate / value)}$kNbsp$label';
-    }
-  }
-
-  return '$bitrate${kNbsp}bps';
+  return _formatValue(bitrate, _bitrateUnits, 'bps');
 }
 
 Future<void> launchUrlHelper(BuildContext context, String url) async {

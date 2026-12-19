@@ -1,6 +1,9 @@
 * text=auto eol=lf
 
-*.freezed.dart linguist-generated
-*.g.dart linguist-generated
+# Generated Dart files: requires `git config merge.ours.driver true`; re-run build_runner post-merge
+*.freezed.dart linguist-generated merge=ours
+*.g.dart linguist-generated merge=ours
 
+# Binary assets
 *.png binary
+*.ttf binary

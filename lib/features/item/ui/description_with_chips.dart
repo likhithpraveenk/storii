@@ -5,7 +5,7 @@ import 'package:storii/api/abs/abs_api.dart';
 import 'package:storii/app/config/constants.dart';
 import 'package:storii/app/config/router.dart';
 import 'package:storii/features/library/logic/library_filters_provider.dart';
-import 'package:storii/shared/helpers/helpers.dart';
+import 'package:storii/shared/widgets/html_text.dart';
 
 class ExpandableDescriptionWithChips extends ConsumerStatefulWidget {
   final String data;
@@ -29,8 +29,17 @@ class ExpandableDescriptionWithChips extends ConsumerStatefulWidget {
 class _ExpandableDescriptionWithChipsState
     extends ConsumerState<ExpandableDescriptionWithChips> {
   bool isExpanded = false;
+  String? _selectedText;
+  final _regionKey = GlobalKey<SelectableRegionState>();
 
-  void _toggle() => setState(() => isExpanded = !isExpanded);
+  void _toggle() {
+    if (_selectedText?.isNotEmpty ?? false) {
+      _selectedText = null;
+      _regionKey.currentState?.clearSelection();
+      return;
+    }
+    setState(() => isExpanded = !isExpanded);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -66,61 +75,68 @@ class _ExpandableDescriptionWithChipsState
         ),
       ),
     ];
-    return GestureDetector(
-      onTap: _toggle,
-      behavior: HitTestBehavior.opaque,
-      child: AnimatedSize(
-        duration: kDurationMd,
-        curve: Curves.fastOutSlowIn,
-        alignment: .topCenter,
-        child: Column(
-          mainAxisSize: .min,
-          crossAxisAlignment: .stretch,
-          children: [
-            ConstrainedBox(
-              constraints: BoxConstraints(
-                maxHeight: isExpanded
-                    ? double.infinity
-                    : widget.collapsedHeight,
-              ),
-              child: ShaderMask(
-                blendMode: .dstIn,
-                shaderCallback: (bounds) => LinearGradient(
-                  begin: Alignment.topCenter,
-                  end: Alignment.bottomCenter,
-                  colors: [
-                    Colors.black,
-                    if (isExpanded) Colors.black else Colors.transparent,
-                  ],
-                  stops: const [0.6, 1.0],
-                ).createShader(bounds),
-                child: Padding(
-                  padding: const .symmetric(horizontal: 16),
-                  child: Text(
-                    cleanHtml(widget.data),
-                    style: textTheme.bodyMedium?.copyWith(
-                      color: colorScheme.onSurface,
+    return SelectableRegion(
+      key: _regionKey,
+      selectionControls: MaterialTextSelectionControls(),
+      onSelectionChanged: (content) => _selectedText = content?.plainText,
+      child: GestureDetector(
+        onTap: _toggle,
+        behavior: .translucent,
+        child: AnimatedSize(
+          duration: kDurationMd,
+          curve: Curves.fastOutSlowIn,
+          alignment: .topCenter,
+          child: Column(
+            mainAxisSize: .min,
+            crossAxisAlignment: .stretch,
+            children: [
+              ConstrainedBox(
+                constraints: BoxConstraints(
+                  maxHeight: isExpanded
+                      ? double.infinity
+                      : widget.collapsedHeight,
+                ),
+                child: ShaderMask(
+                  blendMode: .dstIn,
+                  shaderCallback: (bounds) => LinearGradient(
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter,
+                    colors: [
+                      Colors.black,
+                      if (isExpanded) Colors.black else Colors.transparent,
+                    ],
+                    stops: const [0.6, 1.0],
+                  ).createShader(bounds),
+                  child: Padding(
+                    padding: const .symmetric(horizontal: 16),
+                    child: HtmlText(
+                      data: widget.data,
+                      style: textTheme.bodyMedium?.copyWith(
+                        color: colorScheme.onSurface,
+                      ),
                     ),
                   ),
                 ),
               ),
-            ),
-            Icon(
-              isExpanded ? Icons.keyboard_arrow_up : Icons.keyboard_arrow_down,
-            ),
-            if (chips.isNotEmpty)
-              if (isExpanded)
-                Padding(
-                  padding: const .symmetric(horizontal: 16),
-                  child: Wrap(spacing: 8, runSpacing: 4, children: chips),
-                )
-              else
-                SingleChildScrollView(
-                  scrollDirection: .horizontal,
-                  padding: const .symmetric(horizontal: 16, vertical: 8),
-                  child: Row(spacing: 8, children: chips),
-                ),
-          ],
+              Icon(
+                isExpanded
+                    ? Icons.keyboard_arrow_up
+                    : Icons.keyboard_arrow_down,
+              ),
+              if (chips.isNotEmpty)
+                if (isExpanded)
+                  Padding(
+                    padding: const .symmetric(horizontal: 16),
+                    child: Wrap(spacing: 8, runSpacing: 4, children: chips),
+                  )
+                else
+                  SingleChildScrollView(
+                    scrollDirection: .horizontal,
+                    padding: const .symmetric(horizontal: 16, vertical: 8),
+                    child: Row(spacing: 8, children: chips),
+                  ),
+            ],
+          ),
         ),
       ),
     );
