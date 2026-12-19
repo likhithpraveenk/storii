@@ -22,18 +22,17 @@ class LatestEpisodesScreen extends ConsumerStatefulWidget {
 
 class _LatestEpisodesScreenState extends ConsumerState<LatestEpisodesScreen> {
   final _scrollController = ScrollController();
+  late final scrollNotifier = ref.read(scrollControllersProvider.notifier);
 
   @override
   void initState() {
     super.initState();
-    ref
-        .read(scrollControllersProvider.notifier)
-        .register(.latest, _scrollController);
+    scrollNotifier.register(.latest, _scrollController);
   }
 
   @override
   void dispose() {
-    ref.read(scrollControllersProvider.notifier).unregister(.latest);
+    scrollNotifier.unregister(.latest);
     _scrollController.dispose();
     super.dispose();
   }

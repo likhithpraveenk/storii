@@ -6,6 +6,7 @@ import 'package:storii/app/init.dart';
 import 'package:storii/app/models/enums.dart';
 import 'package:storii/app/providers/settings_provider.dart';
 import 'package:storii/features/equalizer/ui/equalizer_sheet.dart';
+import 'package:storii/features/player/logic/player_theme.dart';
 import 'package:storii/features/player/logic/session_extensions.dart';
 import 'package:storii/features/player/logic/session_notifier.dart';
 import 'package:storii/features/player/ui/bookmarks_sheet.dart';
@@ -90,7 +91,7 @@ class FullPlayerActionsBig extends ConsumerWidget {
     if (session == null) return const SizedBox.shrink();
 
     final all = FullPlayerActions.values.toList();
-    final isNone = ref.watch(playerBackgroundThemeProvider) == .none;
+    final isNone = !ref.watch(playerThemeActiveProvider);
 
     return Material(
       color: Colors.transparent,

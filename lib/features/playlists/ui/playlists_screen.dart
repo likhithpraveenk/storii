@@ -25,18 +25,17 @@ class PlaylistsScreen extends ConsumerStatefulWidget {
 
 class _PlaylistsScreenState extends ConsumerState<PlaylistsScreen> {
   final _scrollController = ScrollController();
+  late final scrollNotifier = ref.read(scrollControllersProvider.notifier);
 
   @override
   void initState() {
     super.initState();
-    ref
-        .read(scrollControllersProvider.notifier)
-        .register(.playlists, _scrollController);
+    scrollNotifier.register(.playlists, _scrollController);
   }
 
   @override
   void dispose() {
-    ref.read(scrollControllersProvider.notifier).unregister(.playlists);
+    scrollNotifier.unregister(.playlists);
     _scrollController.dispose();
     super.dispose();
   }

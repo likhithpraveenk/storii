@@ -1,8 +1,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:storii/app/config/constants.dart';
-import 'package:storii/app/providers/settings_provider.dart';
 import 'package:storii/features/player/logic/audio_providers.dart';
+import 'package:storii/features/player/logic/player_theme.dart';
 import 'package:storii/shared/widgets/waveform.dart';
 
 class PlayButton extends ConsumerWidget {
@@ -80,7 +80,7 @@ class PlayButtonBig extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final isPlaying = ref.watch(isPlayingProvider);
     final playbackStatus = ref.watch(playbackStatusProvider).value;
-    final isNone = ref.watch(playerBackgroundThemeProvider) == .none;
+    final isNone = !ref.watch(playerThemeActiveProvider);
     final scheme = Theme.of(context).colorScheme;
     final iconColor = isNone
         ? scheme.onInverseSurface

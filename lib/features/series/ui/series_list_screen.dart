@@ -27,19 +27,18 @@ class SeriesListScreen extends ConsumerStatefulWidget {
 
 class _SeriesListScreenState extends ConsumerState<SeriesListScreen> {
   final _scrollController = ScrollController();
+  late final scrollNotifier = ref.read(scrollControllersProvider.notifier);
 
   @override
   void initState() {
     super.initState();
     _scrollController.addListener(_onScroll);
-    ref
-        .read(scrollControllersProvider.notifier)
-        .register(.series, _scrollController);
+    scrollNotifier.register(.series, _scrollController);
   }
 
   @override
   void dispose() {
-    ref.read(scrollControllersProvider.notifier).unregister(.series);
+    scrollNotifier.unregister(.series);
     _scrollController.removeListener(_onScroll);
     _scrollController.dispose();
     super.dispose();
