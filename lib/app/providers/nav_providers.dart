@@ -22,8 +22,11 @@ List<NavTarget> effectiveNavTargets(Ref ref) {
 List<NavTarget> remainingNavTargets(Ref ref) {
   final effective = ref.watch(effectiveNavTargetsProvider);
   final library = ref.watch(currentLibraryProvider);
+  final hidden = ref.watch(hiddenNavTargetsProvider);
 
-  final remaining = NavTarget.values.where((t) => !effective.contains(t));
+  final remaining = NavTarget.values
+      .where((t) => !effective.contains(t) && !hidden.contains(t))
+      .toList();
 
   if (library?.mediaType == .podcast) {
     return remaining

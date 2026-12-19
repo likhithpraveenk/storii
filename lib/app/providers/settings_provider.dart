@@ -186,6 +186,7 @@ class UserSettingsNotifier extends _$UserSettingsNotifier {
         showNavbarAlways: DefaultUserSettings.showNavbarAlways,
         startupNav: DefaultUserSettings.startupNav,
         navTargets: DefaultUserSettings.navTargets,
+        hiddenNavTargets: DefaultUserSettings.hiddenNavTargets,
         navLabelBehavior: DefaultUserSettings.navLabelBehavior,
         scrollThumbVisibility: DefaultUserSettings.scrollThumbVisibility,
         scrollThumbDuration: DefaultUserSettings.scrollThumbDuration,

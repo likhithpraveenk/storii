@@ -93,7 +93,7 @@ final class RemainingNavTargetsProvider
 }
 
 String _$remainingNavTargetsHash() =>
-    r'76a1ea27ceb3d0c609139fe4f87190d6999da8ef';
+    r'e8b3e1859260e63c1cc7bfe4f3f939a6cb1531db';
 
 @ProviderFor(startupRoute)
 final startupRouteProvider = StartupRouteProvider._();

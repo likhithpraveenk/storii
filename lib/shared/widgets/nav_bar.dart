@@ -31,6 +31,7 @@ class NavBar extends ConsumerWidget {
             NavigationDestination(
               icon: Icon(target.item.icon),
               label: target.label,
+              tooltip: target.label,
               selectedIcon: Icon(target.item.selectedIcon),
             ),
         ],
