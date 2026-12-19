@@ -1,6 +1,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:storii/app/config/constants.dart';
+import 'package:storii/app/config/router.dart';
 import 'package:storii/app/init.dart';
 import 'package:storii/app/logs/log_service.dart';
 import 'package:storii/app/providers/api_providers.dart';
@@ -158,7 +160,7 @@ class _ConnectionDetailsSheet extends ConsumerWidget {
               ),
             ],
           ),
-          if (canRetry && user != null) ...[
+          if (user != null && canRetry) ...[
             const SizedBox(height: 24),
             SizedBox(
               width: double.infinity,
@@ -178,6 +180,18 @@ class _ConnectionDetailsSheet extends ConsumerWidget {
                 },
                 icon: const Icon(Icons.refresh),
                 text: l10n.retry,
+              ),
+            ),
+          ],
+          if (user == null) ...[
+            const SizedBox(height: 24),
+            SizedBox(
+              width: double.infinity,
+              child: AppFilledButton(
+                onPressed: () {
+                  context.go(AppRoute.login.path);
+                },
+                text: l10n.login,
               ),
             ),
           ],
