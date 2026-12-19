@@ -1,11 +1,19 @@
 import 'package:device_info_plus/device_info_plus.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:storii/app/config/constants.dart';
+import 'package:storii/app/providers/settings_provider.dart';
 
 part 'device_info_provider.g.dart';
 
 @riverpod
 Future<PackageInfo> packageInfo(Ref ref) => PackageInfo.fromPlatform();
+
+@riverpod
+String userAgent(Ref ref) {
+  final version = ref.read(lastVersionProvider);
+  return version == null ? appName : '$appName/$version';
+}
 
 @riverpod
 Future<BaseDeviceInfo> deviceInfo(Ref ref) {

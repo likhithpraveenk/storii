@@ -48,6 +48,47 @@ final class PackageInfoProvider
 
 String _$packageInfoHash() => r'f1c17d5174896e536210506ee5ade32f9766a6b9';
 
+@ProviderFor(userAgent)
+final userAgentProvider = UserAgentProvider._();
+
+final class UserAgentProvider
+    extends $FunctionalProvider<String, String, String>
+    with $Provider<String> {
+  UserAgentProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'userAgentProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$userAgentHash();
+
+  @$internal
+  @override
+  $ProviderElement<String> $createElement($ProviderPointer pointer) =>
+      $ProviderElement(pointer);
+
+  @override
+  String create(Ref ref) {
+    return userAgent(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(String value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<String>(value),
+    );
+  }
+}
+
+String _$userAgentHash() => r'e10e924d0d48d5b560003666aef46a314b8abae4';
+
 @ProviderFor(deviceInfo)
 final deviceInfoProvider = DeviceInfoProvider._();
 
