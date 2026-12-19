@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:storii/app/config/constants.dart';
 import 'package:storii/app/providers/settings_provider.dart';
 import 'package:storii/features/player/logic/audio_providers.dart';
+import 'package:storii/features/player/logic/player_theme.dart';
 
 class AppSeekButton extends ConsumerWidget {
   final bool isForward;
@@ -70,7 +71,7 @@ class AppSeekButtonBig extends ConsumerWidget {
     final skipForward = ref.watch(skipForwardProvider);
     final skipBackward = ref.watch(skipBackwardProvider);
     final skipDuration = isForward ? skipForward : skipBackward;
-    final isNone = ref.watch(playerBackgroundThemeProvider) == .none;
+    final isNone = !ref.watch(playerThemeActiveProvider);
     final scheme = Theme.of(context).colorScheme;
 
     return Material(

@@ -9,6 +9,48 @@ part of 'player_theme.dart';
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
 
+@ProviderFor(playerDominantColor)
+final playerDominantColorProvider = PlayerDominantColorProvider._();
+
+final class PlayerDominantColorProvider
+    extends $FunctionalProvider<Color?, Color?, Color?>
+    with $Provider<Color?> {
+  PlayerDominantColorProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'playerDominantColorProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$playerDominantColorHash();
+
+  @$internal
+  @override
+  $ProviderElement<Color?> $createElement($ProviderPointer pointer) =>
+      $ProviderElement(pointer);
+
+  @override
+  Color? create(Ref ref) {
+    return playerDominantColor(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(Color? value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<Color?>(value),
+    );
+  }
+}
+
+String _$playerDominantColorHash() =>
+    r'fd06c9331bb2be1673f19b9be29886147c7b26dc';
+
 @ProviderFor(playerTheme)
 final playerThemeProvider = PlayerThemeFamily._();
 
@@ -66,7 +108,7 @@ final class PlayerThemeProvider
   }
 }
 
-String _$playerThemeHash() => r'6aea3b983c35691e2fa17355a9b9b8241406a8fe';
+String _$playerThemeHash() => r'646727412e98c6556cb7c13a58ce794f7a311429';
 
 final class PlayerThemeFamily extends $Family
     with $FunctionalFamilyOverride<ThemeData?, Brightness> {
@@ -85,3 +127,44 @@ final class PlayerThemeFamily extends $Family
   @override
   String toString() => r'playerThemeProvider';
 }
+
+@ProviderFor(playerThemeActive)
+final playerThemeActiveProvider = PlayerThemeActiveProvider._();
+
+final class PlayerThemeActiveProvider
+    extends $FunctionalProvider<bool, bool, bool>
+    with $Provider<bool> {
+  PlayerThemeActiveProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'playerThemeActiveProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$playerThemeActiveHash();
+
+  @$internal
+  @override
+  $ProviderElement<bool> $createElement($ProviderPointer pointer) =>
+      $ProviderElement(pointer);
+
+  @override
+  bool create(Ref ref) {
+    return playerThemeActive(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(bool value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<bool>(value),
+    );
+  }
+}
+
+String _$playerThemeActiveHash() => r'643708905165196c3647713fbe8eee68d1fdb96e';

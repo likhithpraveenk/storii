@@ -9,6 +9,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/2.0.0/).
 ### Fixed
 
 - blank screen when going to home after logging in
+- player controls now match the playing media's colors
 
 ## [v0.14.2] - 2026-12-19
 

@@ -9,28 +9,33 @@ import 'package:storii/features/player/logic/session_notifier.dart';
 part 'player_theme.g.dart';
 
 @riverpod
-ThemeData? playerTheme(Ref ref, Brightness brightness) {
+Color? playerDominantColor(Ref ref) {
   final backgroundTheme = ref.watch(playerBackgroundThemeProvider);
   if (backgroundTheme == .none) return null;
 
   final itemId = ref.watch(sessionProvider.select((s) => s?.libraryItemId));
+  if (itemId == null) return null;
 
-  String? coverUrl;
-  if (itemId != null) {
-    coverUrl = ref.watch(coverUrlProvider(itemId, type: .item));
-  }
+  final coverUrl = ref.watch(coverUrlProvider(itemId, type: .item));
+  if (coverUrl == null) return null;
 
-  final dominant = coverUrl != null
-      ? ref.watch(dominantColorProvider(coverUrl)).value
-      : null;
-  if (dominant != null) {
-    return ThemeData(
-      colorScheme: ColorScheme.fromSeed(
-        seedColor: dominant,
-        brightness: brightness,
-      ),
-    );
-  }
+  return ref.watch(dominantColorProvider(coverUrl)).value;
+}
 
-  return null;
+@riverpod
+ThemeData? playerTheme(Ref ref, Brightness brightness) {
+  final dominant = ref.watch(playerDominantColorProvider);
+  if (dominant == null) return null;
+
+  return ThemeData(
+    colorScheme: ColorScheme.fromSeed(
+      seedColor: dominant,
+      brightness: brightness,
+    ),
+  );
+}
+
+@riverpod
+bool playerThemeActive(Ref ref) {
+  return ref.watch(playerDominantColorProvider) != null;
 }

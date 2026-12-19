@@ -1,8 +1,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:storii/app/config/constants.dart';
-import 'package:storii/app/providers/settings_provider.dart';
 import 'package:storii/features/player/logic/audio_providers.dart';
+import 'package:storii/features/player/logic/player_theme.dart';
 import 'package:storii/features/player/ui/full_player_actions.dart';
 import 'package:storii/features/player/ui/play_button.dart';
 import 'package:storii/features/player/ui/seek_button.dart';
@@ -93,7 +93,7 @@ class _SkipButtonBig extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final isNone = ref.watch(playerBackgroundThemeProvider) == .none;
+    final isNone = !ref.watch(playerThemeActiveProvider);
     final scheme = Theme.of(context).colorScheme;
 
     return Material(
