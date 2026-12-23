@@ -437,7 +437,7 @@
   "restoreRestart": "Säkerhetskopia återställd. Starta om appen för att tillämpa ändringarna",
   "restoreFailed": "Kunde inte återställa säkerhetskopia",
   "marqueeSpeed": "Hastighet för textrullning",
-  "stackedImagesVisible": "Antal synliga omslag i staplade objektkort",
+  "stackedImagesVisible": "Antal bilder som visas på seriekortet",
   "schemeVariant": "Temastil",
   "schemeVariantSubtitle": "Välj hur temafärgerna genereras",
   "fidelity": "Stäng Matcha",
@@ -500,5 +500,230 @@
   "osNotificationCanSkipChapter": "Hoppa mellan kapitel",
   "osNotificationCanSkipChapterSubtitle": "Visa knappar för att hoppa till nästa/föregående kapitel i systemavisering",
   "osNotificationCanStopSubtitle": "Visa stoppknapp i systemavisering",
-  "osNotificationCanSpeedSubtitle": "Visa knapp för uppspelningshastighet i systemavisering"
+  "osNotificationCanSpeedSubtitle": "Visa knapp för uppspelningshastighet i systemavisering",
+  "sleepWindowTitle": "Insomningsperiod",
+  "sleepWindowOffSubtitle": "Starta en insomningstimer med angiven längd när uppspelningen börjar under den inställda perioden",
+  "sleepWindowRange": "{start} - {end}",
+  "@sleepWindowRange": {
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "sleepDurationTitle": "Insomningstimerns längd",
+  "hardwareClickToSkipChapters": "Maskinvaruknappar hoppar mellan kapitel",
+  "hardwareClickToSkipChaptersSubtitle": "Använd nästa/föregående-knapparna för att hoppa mellan kapitel i stället för att spola",
+  "playOnStartup": "Spela upp vid start",
+  "playOnStartupSubtitle": "Återuppta automatiskt det senast spelade mediet när appen öppnas",
+  "copyPlayLink": "Kopiera uppspelningslänk",
+  "copiedToClipboard": "Kopierat till urklipp",
+  "bindToWidget": "Koppla till widget",
+  "success": "Klart",
+  "errorSocket": "Det gick inte att ansluta till serveradressen",
+  "errorHandshake": "Säker anslutning misslyckades (SSL-fel)",
+  "localUrl": "Lokal webbadress",
+  "localUrlSubtitle": "Används när du är ansluten till wifi och servern kan nås",
+  "downloadAll": "Hämta alla",
+  "pagination": "Sidindelning",
+  "imageResolution": "Bildupplösning",
+  "imageResolutionListView": "Bildupplösning i listvyn",
+  "imageResolutionGridView": "Bildupplösning i rutnätsvyn",
+  "coverImageSizes": "Omslagsbildsstorlekar",
+  "maxImageSize": "Maximal bildstorlek",
+  "stackedImagesCardMaxWidth": "Maximal bredd för kort med staplade bilder",
+  "imageSizeListTile": "Bildstorlek i listrutor",
+  "percentOfScreenWidth": "{percent}% av skärmbredden",
+  "@percentOfScreenWidth": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "selectedCount": "{count} valda",
+  "@selectedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "copy": "Kopiera",
+  "themePreview": "Förhandsvisning av tema",
+  "editMetadata": "Redigera metadata",
+  "podcastType": "Poddkasttyp",
+  "episodic": "Episodisk",
+  "serial": "Serie",
+  "pageNotFound": "Sidan hittades inte",
+  "upload": "Ladda upp",
+  "confirmRemoveCoverQ": "Ta bort omslagsbilden?",
+  "imageResolutionSubtitle": "Servern ändrar bilderna till din pixelgräns för att spara data och läsa in dem snabbare",
+  "showNavbarAlways": "Visa navigeringsfältet på de flesta skärmar",
+  "changelog": "Ändringslogg",
+  "whatsNew": "Nyheter",
+  "connectionAuthenticating": "Ansluter till servern …",
+  "connectionAuthFailed": "Autentisering av uttaget misslyckades",
+  "usersOnline": "Onlineanvändare ({noOfUsers})",
+  "@usersOnline": {
+    "placeholders": {
+      "noOfUsers": {
+        "type": "int"
+      }
+    }
+  },
+  "waitingForNetwork": "Väntar på nätverket",
+  "sleepStart": "Insomning börjar",
+  "sleepEnd": "Insomning slutar",
+  "playbackHistory": "Uppspelningshistorik",
+  "clearHistoryQ": "Rensa uppspelningshistoriken?",
+  "deleteSessionQ": "Ta bort sessionen?",
+  "offlineMode": "Offlineläge",
+  "minutesAgo": "{minutes, plural, =1{För 1 minut sedan} other{För {minutes} minuter sedan}}",
+  "@minutesAgo": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "hoursAgo": "{hours, plural, =1{För 1 timme sedan} other{För {hours} timmar sedan}}",
+  "@hoursAgo": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "unsyncedSessions": "Osynkroniserade sessioner",
+  "startingDownload": "Startar hämtning …",
+  "parallelDownloads": "Samtidiga hämtningar",
+  "parallelDownloadsSubtitle": "Antal böcker eller avsnitt som hämtas samtidigt",
+  "autoDeleteListenedDownloads": "Radera automatiskt efter lyssning",
+  "autoDeleteListenedDownloadsSubtitle": "Radera hämtade filer från lokal lagring när du har lyssnat klart. Fungerar bara när appen körs.",
+  "deleteDelay": "Fördröjning före radering",
+  "nDays": "{n, plural, =1{1 dag} other {{n} dagar}}",
+  "@nDays": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "nHours": "{n, plural, =1{1 timme} other {{n} timmar}}",
+  "@nHours": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "nMinutes": "{n, plural, =1{1 minut} other {{n} minuter}}",
+  "@nMinutes": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "downloadedByDifferentUser": "Hämtad av en annan användare",
+  "downloadedFromDifferentServer": "Hämtad från en annan server",
+  "scheduledForDeletion": "Schemalagd för radering om {hours, plural, =0{} other{{hours}h }}{minutes}m",
+  "@scheduledForDeletion": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "excludedFromAutoDelete": "Undantagen från automatisk radering",
+  "neverAutoDeleteQ": "Aldrig radera den här hämtningen automatiskt?",
+  "includeInAutoDelete": "Inkludera i automatisk radering",
+  "setAsDefault": "Ange som standard",
+  "removeDefaultLocationNote": "För att ta bort standardvalet, gå till Inställningar > Hämtningar > Lagring",
+  "removeDefault": "Ta bort standardval",
+  "wavySlider": "Vågformad förloppsindikator",
+  "wavySliderSubtitle": "Animerad vågeffekt på förloppsindikatorn",
+  "itemMissing": "Objektets katalog saknas!",
+  "itemInvalidBook": "Objektet har inga ljudspår",
+  "itemInvalidPodcast": "Poddserien har inga avsnitt",
+  "equalizer": "Equalizer",
+  "equalizerPresetFlat": "Neutral",
+  "equalizerPresetVocal": "Röst",
+  "notSupported": "Stöds inte på den här enheten",
+  "equalizerQualityNote": "Förbättringar av ljudkvaliteten beror på enheten och ljudutgången",
+  "loudnessBoost": "Ljudförstärkning",
+  "coverImage": "Omslagsbild",
+  "appDataManager": "Hanterare för appdata",
+  "entries": "{count} poster",
+  "@entries": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "appSettings": "Appinställningar",
+  "appSettingsDescription": "Globala appinställningar",
+  "userSettings": "Användarinställningar",
+  "userSettingsDescription": "Inställningar per användare",
+  "userAccounts": "Användarkonton",
+  "userAccountsDescription": "Sparade konton för snabbt byte",
+  "servers": "Servrar",
+  "serversDescription": "Sparade serveradresser och HTTP-huvudfält",
+  "localSessions": "Uppspelningssessioner offline",
+  "localSessionsDescription": "Väntar på synkronisering. Vid radering förloras osynkroniserade framsteg.",
+  "mediaProgress": "Uppspelningsförlopp för mediet",
+  "mediaProgressDescription": "Cachat lyssningsförlopp",
+  "playbackHistoryDescription": "Uppspelningshistorik per medium",
+  "downloadsDescription": "Hämtningsposter",
+  "downloadedItems": "Hämtade medier",
+  "downloadedItemsDescription": "Metadata för varje hämtningspost",
+  "playbackSpeedsDescription": "Sparad hastighet per medium",
+  "serverConfig": "Serverkonfiguration",
+  "serverConfigDescription": "Cachade serverinställningar",
+  "playbackQueue": "Uppspelningskö",
+  "playbackQueueDescription": "Sparad kö för spelaren",
+  "logsDescription": "Fel och händelser som används i felrapporter",
+  "autoDeleteExclusion": "Undantag från automatisk radering",
+  "autoDeleteExclusionDescription": "Hämtningar som undantas från automatisk radering",
+  "equalizerPresets": "Equalizerförinställningar",
+  "equalizerPresetsDescription": "Dina egna equalizerförinställningar",
+  "equalizerPresetClarity": "Tydlighet",
+  "equalizerPresetWarm": "Varm",
+  "equalizerPresetSibilanceTame": "Dämpa s-ljud",
+  "equalizerPresetWhisper": "Mjuk röst",
+  "equalizerPresetDialogueFocus": "Fokus på dialog",
+  "equalizerPresetCinematic": "Filmisk",
+  "equalizerPresetOldRecording": "Äldre inspelning",
+  "equalizerPresetPhoneSpeaker": "Telefonhögtalare",
+  "freeUpSpace": "Frigör utrymme",
+  "progressPercentComplete": "{percent}% klart",
+  "@progressPercentComplete": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "widgets": "Widgetar",
+  "widgetRebind": "Ändra koppling",
+  "widgetTapToBind": "Tryck för att koppla widgeten",
+  "widgetFollowNowPlaying": "Följ det som spelas",
+  "nowPlaying": "Spelas nu",
+  "widgetUnbound": "Inte kopplad",
+  "widgetBindingTipTitle": "Koppla din widget",
+  "widgetBindingTipBody": "För att koppla en widget öppnar du en bok eller ett poddkastavsnitt. Tryck länge på det eller använd Fler alternativ för boken eller avsnittet och välj sedan ”Koppla till widget”.",
+  "doNotShowTipAgain": "Visa inte det här tipset igen",
+  "resetTips": "Återställ tips",
+  "resetTipsSubtitle": "Visa avfärdade tips igen",
+  "gotIt": "Jag förstår",
+  "moreActionsEditSubtitle": "Dra och släpp en knapp på översta raden för att visa den i spelaren, eller nedanför för att dölja den",
+  "settingsShowInMoreNote": "Aktivera för att visa dessa under ”Mer”"
 }

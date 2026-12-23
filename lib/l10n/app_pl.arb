@@ -563,7 +563,7 @@
   "copiedToClipboard": "Skopiowano do schowka",
   "bindToWidget": "Połącz z widżetem",
   "success": "Sukces",
-  "errorSocket": "Nie można połączyć z adresem serwerem",
+  "errorSocket": "Brak połączenia z serwerem (address resolve error)",
   "errorHandshake": "Nie można ustanowić połączenia (błąd TLS)",
   "localUrl": "Lokalny URL",
   "localUrlSubtitle": "Użyte gdy połączono z Wi-Fi i serwer jest osiągalny",
@@ -764,5 +764,6 @@
   "resetTips": "Resetuj porady",
   "resetTipsSubtitle": "Pokaż ponownie odrzucone porady",
   "gotIt": "Ok",
-  "moreActionsEditSubtitle": "Przeciągnij przycisk na górny pasek, aby pokazać go w odtwarzaczu, lub poniżej, aby go ukryć"
+  "moreActionsEditSubtitle": "Przeciągnij przycisk na górny pasek, aby pokazać go w odtwarzaczu, lub poniżej, aby go ukryć",
+  "settingsShowInMoreNote": "Włącz, aby wyświetlać je w sekcji „Więcej”"
 }
