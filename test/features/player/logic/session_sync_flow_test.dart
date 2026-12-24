@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:rxdart/rxdart.dart';
+import 'package:storii/api/abs/endpoints/api_exception.dart';
 import 'package:storii/api/abs/socket/socket_api.dart';
 import 'package:storii/app/models/user.dart';
 import 'package:storii/app/providers/api_providers.dart';
@@ -185,35 +186,37 @@ void main() {
       expect(sessionStore.sessions.containsKey(fakeBookSession.id), isFalse);
     });
 
-    test(
-      'network failure while online saves position and preserves delta',
-      () async {
-        final container = createContainer();
-        addTearDown(container.dispose);
+    for (final errorType in <ApiExceptionType>[.network, .socket]) {
+      test(
+        '${errorType.name} failure while online saves position and preserves delta',
+        () async {
+          final container = createContainer();
+          addTearDown(container.dispose);
 
-        container.listen(isServerOfflineProvider, (_, _) {});
-        await pumpEventQueue();
+          container.listen(isServerOfflineProvider, (_, _) {});
+          await pumpEventQueue();
 
-        container.read(sessionProvider.notifier).state = fakeBookSession;
-        fakeSessionsApi.syncErrorType = .network;
+          container.read(sessionProvider.notifier).state = fakeBookSession;
+          fakeSessionsApi.syncErrorType = errorType;
 
-        await expectLater(
-          container
-              .read(sessionProvider.notifier)
-              .sync(const Duration(seconds: 20), const Duration(seconds: 20)),
-          throwsA(isA<AppError>()),
-        );
+          await expectLater(
+            container
+                .read(sessionProvider.notifier)
+                .sync(const Duration(seconds: 20), const Duration(seconds: 20)),
+            throwsA(isA<AppError>()),
+          );
 
-        expect(fakeSessionsApi.sessionSyncCalls, isEmpty);
-        expect(
-          sessionStore.sessions[fakeBookSession.id]?.currentTime,
-          const Duration(seconds: 20),
-        );
-        expect(
-          sessionStore.sessions[fakeBookSession.id]?.timeListening,
-          Duration.zero,
-        );
-      },
-    );
+          expect(fakeSessionsApi.sessionSyncCalls, isEmpty);
+          expect(
+            sessionStore.sessions[fakeBookSession.id]?.currentTime,
+            const Duration(seconds: 20),
+          );
+          expect(
+            sessionStore.sessions[fakeBookSession.id]?.timeListening,
+            Duration.zero,
+          );
+        },
+      );
+    }
   });
 }

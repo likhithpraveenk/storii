@@ -62,6 +62,9 @@ class AppAudioHandler extends BaseAudioHandler {
   ])
   searchFn;
 
+  final Future<void> Function() restoreLastPlayed;
+  bool _restoring = false;
+
   AppPlaybackStatus? _lastStatus;
 
   bool _pausedByInterruption = false;
@@ -84,6 +87,7 @@ class AppAudioHandler extends BaseAudioHandler {
     required this.loadChildren,
     required this.playItem,
     required this.searchFn,
+    required this.restoreLastPlayed,
   }) {
     // initial playback event
     playbackState.add(PlaybackState(speed: speed));
@@ -390,8 +394,38 @@ class AppAudioHandler extends BaseAudioHandler {
 
   @override
   Future<void> play() async {
+    if (queue.value.isEmpty) {
+      await _restoreLastPlayed();
+      return;
+    }
     _eventController.add(.play);
     await _player.play();
+  }
+
+  Future<void> _restoreLastPlayed() async {
+    if (_restoring) return;
+    _restoring = true;
+    playbackState.add(
+      playbackState.value.copyWith(processingState: .loading, playing: true),
+    );
+    try {
+      await restoreLastPlayed();
+    } catch (e, st) {
+      LogService.log(
+        'restoring last played failed',
+        source: 'AppAudioHandler',
+        level: .error,
+        originalError: e,
+        stackTrace: st,
+      );
+    } finally {
+      _restoring = false;
+      if (queue.value.isEmpty) {
+        playbackState.add(
+          playbackState.value.copyWith(processingState: .idle, playing: false),
+        );
+      }
+    }
   }
 
   @override

@@ -50,7 +50,7 @@ final class ItemDetailProvider
   }
 }
 
-String _$itemDetailHash() => r'2ddbbca005c6a846280ee2b277680334cf5a5c3f';
+String _$itemDetailHash() => r'0fb6f6a42831356345e723816ab1bec0e558ee01';
 
 final class ItemDetailFamily extends $Family
     with
