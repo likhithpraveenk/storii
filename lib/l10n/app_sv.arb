@@ -246,7 +246,7 @@
   "secondary": "Sekundär",
   "tertiary": "Tertiär",
   "error": "Fel",
-  "rememberSort": "Kom ihåg sortering",
+  "rememberSort": "Kom ihåg bibliotekssortering",
   "type": "Typ",
   "added": "Tillagd",
   "season": "Säsong",
@@ -724,5 +724,18 @@
   "resetTipsSubtitle": "Visa avfärdade tips igen",
   "gotIt": "Jag förstår",
   "moreActionsEditSubtitle": "Dra och släpp en knapp på översta raden för att visa den i spelaren, eller nedanför för att dölja den",
-  "settingsShowInMoreNote": "Aktivera för att visa dessa under ”Mer”"
+  "settingsShowInMoreNote": "Aktivera för att visa dessa under ”Mer”",
+  "serverRequired": "En Audiobookshelf-server krävs för att använda den här appen",
+  "help": "Hjälp",
+  "resetToDefault": "Återställ till standard",
+  "completedColor": "Färdig färg",
+  "inProgressColor": "På gång färg",
+  "useThemePrimary": "Använd temats primärfärg",
+  "useThemeError": "Använd tema fel",
+  "rememberEpisodeSort": "Kom ihåg avsnittssortering och filter per podcast",
+  "seasonEpisode": "Säsong / avsnitt",
+  "totalEpisodes": "Totalt antal avsnitt",
+  "unfinishedEpisodes": "Oavslutade avsnitt",
+  "downloadedEpisodes": "Nerladdade avsnitt",
+  "podcastBadgeType": "Podcast märke"
 }
