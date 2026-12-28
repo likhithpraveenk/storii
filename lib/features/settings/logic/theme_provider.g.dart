@@ -66,7 +66,7 @@ final class ThemeDataProvider
   }
 }
 
-String _$themeDataHash() => r'439b685619788a790ac74a2c9c0887c9158c9276';
+String _$themeDataHash() => r'7a4c6726a993a4a6c68dbc77d1033027b92c2926';
 
 final class ThemeDataFamily extends $Family
     with $FunctionalFamilyOverride<ThemeData, Brightness> {

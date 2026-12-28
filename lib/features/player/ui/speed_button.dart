@@ -48,7 +48,7 @@ class SpeedButton extends ConsumerWidget {
       tooltip: l10n.playbackSpeed,
       icon: Text(
         speed.speedLabel,
-        style: Theme.of(context).textTheme.labelLarge?.copyWith(fontSize: 16),
+        style: Theme.of(context).textTheme.labelLarge?.copyWith(fontSize: 18),
       ),
     );
   }

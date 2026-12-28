@@ -46,12 +46,6 @@ ThemeData themeData(Ref ref, Brightness brightness) {
     brightness: brightness,
     colorScheme: colorScheme,
     fontFamily: fontFamily == systemFont ? null : fontFamily,
-    pageTransitionsTheme: PageTransitionsTheme(
-      builders: {
-        for (final platform in TargetPlatform.values)
-          platform: const FadeForwardsPageTransitionsBuilder(),
-      },
-    ),
     inputDecorationTheme: InputDecorationTheme(
       border: OutlineInputBorder(borderRadius: .circular(kRadius)),
       enabledBorder: OutlineInputBorder(
