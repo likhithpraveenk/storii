@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/2.0.0/).
 
 ## [Unreleased]
 
+## [v0.15.0] - 2026-12-28
+
 ### Added
 
 - configurable episode count badge on podcast library cards/tiles
@@ -953,7 +955,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/2.0.0/).
 - Custom fonts support
 - Dynamic theme support
 
-[Unreleased]: https://github.com/likhithpraveenk/storii/compare/v0.14.3...HEAD
+[Unreleased]: https://github.com/likhithpraveenk/storii/compare/v0.15.0...HEAD
+[v0.15.0]: https://github.com/likhithpraveenk/storii/compare/v0.14.3...v0.15.0
 [v0.14.3]: https://github.com/likhithpraveenk/storii/compare/v0.14.2...v0.14.3
 [v0.14.2]: https://github.com/likhithpraveenk/storii/compare/v0.14.1...v0.14.2
 [v0.14.1]: https://github.com/likhithpraveenk/storii/compare/v0.14.0...v0.14.1

@@ -1,0 +1,13 @@
+Added:
+- episode count badge on podcast cards/tiles
+- remember episode sort & filter per podcast
+- wheel color picker & completed/in-progress colors
+- settings search
+- Android Auto home lists all home shelves
+
+Changed:
+- offline mode toggle to connection sheet
+- app color + theme style into single sheet
+- Now playing theme colors match cover art
+- full player UI updated
+- Android Auto browse items as grid
