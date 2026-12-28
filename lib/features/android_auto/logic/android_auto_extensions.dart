@@ -28,6 +28,7 @@ extension LibraryItemAndroidAutoX on LibraryItem {
   Future<MediaItem> toAndroidAutoMediaItem({
     required ItemRepository? repo,
     required CoverHelper helper,
+    Map<String, dynamic>? extras,
   }) async {
     final coverUri = repo?.resolveCoverUri(id);
     final Uri? artUri;
@@ -47,6 +48,7 @@ extension LibraryItemAndroidAutoX on LibraryItem {
       playable: isBook,
       artUri: artUri,
       duration: duration,
+      extras: extras,
     );
   }
 }
@@ -57,6 +59,7 @@ extension PodcastEpisodeAndroidAutoX on PodcastEpisode {
     String? podcastTitle,
     required ItemRepository? repo,
     required CoverHelper helper,
+    Map<String, dynamic>? extras,
   }) async {
     final coverUri = repo?.resolveCoverUri(itemId);
     final Uri? artUri;
@@ -75,6 +78,7 @@ extension PodcastEpisodeAndroidAutoX on PodcastEpisode {
       artist: podcastTitle,
       artUri: artUri,
       duration: duration ?? Duration.zero,
+      extras: extras,
     );
   }
 }
