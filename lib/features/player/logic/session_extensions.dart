@@ -4,7 +4,7 @@ import 'package:storii/app/config/constants.dart';
 import 'package:storii/app/init.dart';
 import 'package:storii/app/models/chapter.dart';
 import 'package:storii/app/repositories/item_repository.dart';
-import 'package:storii/features/player/logic/android_auto_extensions.dart';
+import 'package:storii/features/android_auto/logic/android_auto_extensions.dart';
 import 'package:storii/features/player/models/app_audio_source.dart';
 import 'package:storii/shared/helpers/abs_model_extensions.dart';
 import 'package:storii/shared/helpers/audio_mime_helper.dart';
@@ -15,12 +15,12 @@ extension PlaybackSessionX on PlaybackSession {
   String get mediaItemIdKey =>
       episodeId != null ? '$libraryItemId$episodeId' : libraryItemId;
 
-  Future<List<AppAudioSource>> toAudioSources(
+  List<AppAudioSource> toAudioSources(
     ItemRepository? repo, {
     String? coverPath,
     Map<int, String> localPaths = const {},
     bool forAndroidAuto = false,
-  }) async {
+  }) {
     Uri? coverUri;
     if (coverPath != null) {
       coverUri = Uri.file(coverPath);
@@ -28,7 +28,7 @@ extension PlaybackSessionX on PlaybackSession {
       coverUri = repo?.resolveCoverUri(libraryItemId);
     }
     final coverUriForPlayback = forAndroidAuto && coverUri != null
-        ? await wrapContentUri(coverUri)
+        ? wrapContentUri(coverUri)
         : coverUri;
     Duration accumulated = Duration.zero;
     final sources = <AppAudioSource>[];

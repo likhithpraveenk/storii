@@ -1,4 +1,4 @@
-enum AndroidAutoNodeKind { resume, library, downloads }
+enum AndroidAutoNodeKind { home, library, downloads }
 
 class AndroidAutoNode {
   const new({required this.title, this.playable = false, required this.kind});
