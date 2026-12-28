@@ -15,12 +15,12 @@ extension PlaybackSessionX on PlaybackSession {
   String get mediaItemIdKey =>
       episodeId != null ? '$libraryItemId$episodeId' : libraryItemId;
 
-  Future<List<AppAudioSource>> toAudioSources(
+  List<AppAudioSource> toAudioSources(
     ItemRepository? repo, {
     String? coverPath,
     Map<int, String> localPaths = const {},
     bool forAndroidAuto = false,
-  }) async {
+  }) {
     Uri? coverUri;
     if (coverPath != null) {
       coverUri = Uri.file(coverPath);
@@ -28,7 +28,7 @@ extension PlaybackSessionX on PlaybackSession {
       coverUri = repo?.resolveCoverUri(libraryItemId);
     }
     final coverUriForPlayback = forAndroidAuto && coverUri != null
-        ? await wrapContentUri(coverUri)
+        ? wrapContentUri(coverUri)
         : coverUri;
     Duration accumulated = Duration.zero;
     final sources = <AppAudioSource>[];

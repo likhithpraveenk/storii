@@ -11,7 +11,9 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:storii/app/logs/log_service.dart';
 import 'package:storii/app/providers/settings_provider.dart';
 import 'package:storii/app/security/custom_http_overrides.dart';
-import 'package:storii/features/android_auto/logic/android_auto_helper.dart';
+import 'package:storii/features/android_auto/logic/android_auto_browser.dart';
+import 'package:storii/features/android_auto/logic/android_auto_playback.dart';
+import 'package:storii/features/android_auto/logic/android_auto_providers.dart';
 import 'package:storii/features/downloads/logic/downloads_notification_service.dart';
 import 'package:storii/features/player/logic/audio_handler.dart';
 import 'package:storii/features/player/logic/audio_providers.dart';
@@ -77,7 +79,8 @@ Future<void> setupDownloadServices(ProviderContainer container) async {
 }
 
 Future<AppAudioHandler> setupAudioService(ProviderContainer container) async {
-  final androidAuto = AndroidAutoHelper(container);
+  final autoBrowser = AndroidAutoBrowser(container);
+  final autoPlayback = AndroidAutoPlayback(container);
   return await AudioService.init(
     builder: () => AppAudioHandler(
       player: container.read(justAudioPlayerProvider),
@@ -102,9 +105,9 @@ Future<AppAudioHandler> setupAudioService(ProviderContainer container) async {
           container.read(interruptionLongSkipThresholdProvider),
       hardwareClickToSkipChapters: () =>
           container.read(hardwareClickToSkipChaptersProvider),
-      loadChildren: androidAuto.loadChildren,
-      playItem: androidAuto.playItem,
-      searchFn: androidAuto.search,
+      loadChildren: autoBrowser.loadChildren,
+      playItem: autoPlayback.playItem,
+      searchFn: autoBrowser.search,
     ),
     config: AudioServiceConfig(
       androidNotificationChannelId: 'com.likhithpraveenk.storii.playback',
@@ -116,8 +119,9 @@ Future<AppAudioHandler> setupAudioService(ProviderContainer container) async {
       preloadArtwork: true,
       androidBrowsableRootExtras: {
         AndroidContentStyle.supportedKey: true,
-        AndroidContentStyle.playableHintKey:
-            AndroidContentStyle.listItemHintValue,
+        AndroidContentStyle.playableHintKey: container.read(
+          androidAutoContentStyleProvider,
+        ),
         AndroidContentStyle.browsableHintKey:
             AndroidContentStyle.listItemHintValue,
         'android.media.browse.SEARCH_SUPPORTED': true,

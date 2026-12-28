@@ -68,6 +68,8 @@ const imgLeftPaddingInMiniPlayer = 8.0;
 const maxImgSizeInFullPlayer = 480.0;
 
 const appName = 'Storii';
+const applicationId = 'com.likhithpraveenk.storii';
+const debugApplicationId = '$applicationId.debug';
 const kMediaPlayer = '$appName just_audio';
 const githubLink = 'https://github.com/likhithpraveenk/storii';
 const githubIssueLink = '$githubLink/issues/new?template=bug_report.md';

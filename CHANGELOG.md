@@ -15,6 +15,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/2.0.0/).
 - scroll to book when opening a series from book detail screen
 - configurable completed color and in-progress color in appearance settings
 - settings search with flash-to-tile scroll reveal
+- Android Auto home tab now lists all home shelves
 
 ### Changed
 
@@ -23,6 +24,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/2.0.0/).
 - Now playing theme colors now match cover art more closely
 - moved the more button into the player header
 - updated full player UI
+- Android Auto browse items now render as grid
 
 ## [v0.14.3] - 2026-12-20
 
