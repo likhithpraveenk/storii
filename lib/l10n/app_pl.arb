@@ -406,7 +406,7 @@
   "secondary": "Tło",
   "tertiary": "Trzeciorzędny",
   "error": "Błąd",
-  "rememberSort": "Zapamiętuj sortowanie",
+  "rememberSort": "Zapamiętaj sortowanie biblioteki",
   "type": "Typ",
   "pubDate": "Data publikacji",
   "added": "Dodano",
@@ -763,5 +763,16 @@
   "resetTipsSubtitle": "Pokaż ponownie odrzucone porady",
   "gotIt": "Ok",
   "moreActionsEditSubtitle": "Przeciągnij przycisk na górny pasek, aby pokazać go w odtwarzaczu, lub poniżej, aby go ukryć",
-  "settingsShowInMoreNote": "Włącz, aby wyświetlać je w sekcji „Więcej”"
+  "settingsShowInMoreNote": "Włącz, aby wyświetlać je w sekcji „Więcej”",
+  "serverRequired": "Serwer Audiobookshelf jest niezbędny do używania tej aplikacji",
+  "help": "Pomoc",
+  "resetToDefault": "Reset do ustawień domyślnych",
+  "completedColor": "Kolor \"Zakończono\"",
+  "inProgressColor": "Kolor \"w trakcie\"",
+  "rememberEpisodeSort": "Zapamiętaj filtry i sortowanie per podcast",
+  "seasonEpisode": "Sezon / Odcinek",
+  "totalEpisodes": "Wszystkich odcinków",
+  "unfinishedEpisodes": "Niezakończone odcinki",
+  "downloadedEpisodes": "Pobrane odcinki",
+  "podcastBadgeType": "Znaczek podcastu"
 }
