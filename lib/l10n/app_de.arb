@@ -745,10 +745,10 @@
   "localSessions": "Offline Abspielsitzungen",
   "localSessionsDescription": "Erwarte Synchronisation. Löschen wird unsynchronisierten Fortschritt löschen",
   "mediaProgress": "Abspielfortschritt",
-  "mediaProgressDescription": "Gecacheter Hörfortschritt",
+  "mediaProgressDescription": "Lokaler Hörfortschritt",
   "playbackHistoryDescription": "Abspielhistorie pro Medien",
   "downloadsDescription": "Downloadhistorie",
-  "downloadedItems": "Gedownloadete Medien",
+  "downloadedItems": "Heruntergeladene Medien",
   "serverConfig": "Serverkonfiguration",
   "serverConfigDescription": "Zwischengespeicherte Servereinstellungen",
   "playbackQueue": "Abspielwarteschlange",
@@ -762,5 +762,12 @@
   "playbackSpeedsDescription": "Pro Medium gespeicherte Geschwindigkeit",
   "autoDeleteExclusion": "Ausnahmen vom Auto-Löschen",
   "autoDeleteExclusionDescription": "Vom Auto-Löschen ausgenommene Downloads",
-  "moreActionsEditSubtitle": "Ziehe und lege jeden Knopf in der obersten Zeile ab, um ihn im Player anzuzeigen. Lege ihn in darunter ab, um ihn zu verstecken"
+  "moreActionsEditSubtitle": "Ziehe und lege jeden Knopf in der obersten Zeile ab, um ihn im Player anzuzeigen. Lege ihn in darunter ab, um ihn zu verstecken",
+  "serverRequired": "Diese App benötigt einen Audiobookshelf Server",
+  "help": "Hilfe",
+  "resetToDefault": "Auf Werkseinstellung zurücksetzen",
+  "seasonEpisode": "Staffel / Episode",
+  "totalEpisodes": "Anzahl Episoden",
+  "unfinishedEpisodes": "Offene Episoden",
+  "downloadedEpisodes": "Heruntergeladene Episoden"
 }
