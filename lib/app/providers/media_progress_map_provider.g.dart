@@ -42,7 +42,7 @@ final class MediaProgressSyncControllerProvider
 }
 
 String _$mediaProgressSyncControllerHash() =>
-    r'862c948b9b08b57bb4c37dc81daaab394c79e98d';
+    r'0ba68e7756109111127f1082948c33980d9fcd5f';
 
 @ProviderFor(_progressUpdate)
 final _progressUpdateProvider = _ProgressUpdateProvider._();

@@ -1,9 +1,11 @@
 import 'dart:async';
 
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:storii/api/abs/abs_api.dart';
 import 'package:storii/app/providers/api_providers.dart';
 import 'package:storii/app/providers/authenticated_user_provider.dart';
+import 'package:storii/app/providers/connection_providers.dart';
 import 'package:storii/app/providers/settings_provider.dart';
 import 'package:storii/app/providers/user_provider.dart';
 import 'package:storii/shared/helpers/abs_model_extensions.dart';
@@ -15,8 +17,11 @@ part 'media_progress_map_provider.g.dart';
 Future<void> mediaProgressSyncController(Ref ref) async {
   final user = await ref.watch(authenticatedUserProvider.future);
   final store = ref.read(progressStoreProvider(user.id));
+  final isConnected = ref.watch(
+    socketStatusProvider.select((s) => s.value == .ready),
+  );
   final serverUser = await ref.watch(serverUserProvider.future);
-  unawaited(store.putAll(serverUser.mediaProgress));
+  unawaited(store.putAll(serverUser.mediaProgress, prune: isConnected));
   ref.listen(_progressUpdateProvider, (_, next) {
     final progress = next.value;
     if (progress != null) {

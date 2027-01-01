@@ -66,14 +66,25 @@ class ProgressStore {
     );
   }
 
-  Future<void> putAll(List<MediaProgress> list) async {
-    final entries = <String, String>{
-      for (final p in list) _key(p.libraryItemId, p.episodeId): jsonEncode(p),
-    };
+  Future<void> putAll(List<MediaProgress> list, {required bool prune}) async {
+    final entries = <String, String>{};
+    final keys = <String>{};
+    for (final p in list) {
+      final key = _key(p.libraryItemId, p.episodeId);
+      keys.add(key);
+      final saved = _decode(await _box.get(key), key)?.lastUpdate;
+      final incoming = p.lastUpdate;
+      if (saved != null && incoming != null && saved.isAfter(incoming)) {
+        continue;
+      }
+      entries[key] = jsonEncode(p);
+    }
 
-    final keysToDelete = _box.keys
-        .where((k) => _splitKey(k, userId) != null && !entries.containsKey(k))
-        .toList();
+    final keysToDelete = !prune
+        ? const []
+        : _box.keys
+              .where((k) => _splitKey(k, userId) != null && !keys.contains(k))
+              .toList();
 
     try {
       await _box.deleteAll(keysToDelete);
