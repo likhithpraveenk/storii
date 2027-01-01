@@ -52,7 +52,9 @@ class ItemDetail extends _$ItemDetail {
       final remoteItem = await repo.getItem(id, includeProgress: true);
       return remoteItem;
     } on AppError catch (error) {
-      if (error.type == .network || error.type == .timeout) {
+      if (error.type == .network ||
+          error.type == .socket ||
+          error.type == .timeout) {
         final localItem = await store.get(id);
         if (localItem != null) return localItem;
       }

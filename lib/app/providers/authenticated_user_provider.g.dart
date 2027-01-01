@@ -45,4 +45,4 @@ final class AuthenticatedUserProvider
   }
 }
 
-String _$authenticatedUserHash() => r'62a405e9072e50aa7a7fb307872280018720d63b';
+String _$authenticatedUserHash() => r'1f646f2c08d32c6558cfc78c40b2580037671e7e';

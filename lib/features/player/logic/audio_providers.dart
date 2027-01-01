@@ -12,7 +12,6 @@ import 'package:storii/app/providers/repository_providers.dart';
 import 'package:storii/app/providers/settings_provider.dart';
 import 'package:storii/app/repositories/item_repository.dart';
 import 'package:storii/features/downloads/logic/cover_helper.dart';
-import 'package:storii/features/downloads/logic/downloads_provider.dart';
 import 'package:storii/features/downloads/logic/storage_service_provider.dart';
 import 'package:storii/features/item/logic/item_detail_provider.dart';
 import 'package:storii/features/player/logic/audio_handler.dart';
@@ -24,6 +23,7 @@ import 'package:storii/features/player/models/app_playback_error.dart';
 import 'package:storii/features/player/models/app_playback_state.dart';
 import 'package:storii/shared/helpers/abs_model_extensions.dart';
 import 'package:storii/shared/helpers/app_error.dart';
+import 'package:storii/shared/helpers/ref_extensions.dart';
 import 'package:storii/storage/local/downloads_store.dart';
 import 'package:storii/storage/local/speed_store.dart';
 
@@ -139,7 +139,9 @@ class AudioPlayerNotifier extends _$AudioPlayerNotifier {
       loadingEpisodeId: episodeId,
     );
     try {
-      final download = ref.read(downloadItemProvider(itemId, episodeId));
+      final download = await ref
+          .read(downloadsStoreProvider)
+          .get(mediaItemIdKey(itemId, episodeId));
       final isFullyDownloaded =
           download != null &&
           download.isComplete &&
@@ -152,7 +154,7 @@ class AudioPlayerNotifier extends _$AudioPlayerNotifier {
       ItemRepository? repo;
 
       if (isFullyDownloaded) {
-        final item = await ref.read(itemDetailProvider(itemId).future);
+        final item = await ref.readLoaded(itemDetailProvider(itemId).future);
         final user = ref.read(currentUserProvider);
         final isSameUser = download.userId == user?.id;
         session = await ref

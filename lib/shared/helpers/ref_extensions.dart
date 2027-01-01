@@ -15,6 +15,15 @@ extension RefExtensions on Ref {
     debug: debug,
   );
 
+  Future<T> readLoaded<T>(ProviderListenable<Future<T>> future) async {
+    final subscription = listen(future, (_, _) {});
+    try {
+      return await subscription.read();
+    } finally {
+      subscription.close();
+    }
+  }
+
   void invalidateOnReconnect() {
     listen(socketStatusProvider, (prev, next) {
       final status = next.value;

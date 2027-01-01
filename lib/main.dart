@@ -23,6 +23,9 @@ void main() async {
   await FontService.loadFonts(fontFamily: container.read(fontFamilyProvider));
   await init.setupDownloadServices(container);
 
+  container.listen(appControllerProvider, (_, _) {});
+  init.appStarted.complete();
+
   runApp(UncontrolledProviderScope(container: container, child: const MyApp()));
 }
 

@@ -140,4 +140,4 @@ final class QueueControllerProvider
   }
 }
 
-String _$queueControllerHash() => r'cacf6d8ca60f8b3b856f9f043d528b8969c3cb6e';
+String _$queueControllerHash() => r'0edb14e9b12ffc081fd294b791a105ef1c720c4b';

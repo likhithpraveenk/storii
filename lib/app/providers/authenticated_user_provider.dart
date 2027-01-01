@@ -46,7 +46,11 @@ Future<UserDomain> authenticatedUser(Ref ref) async {
     }
     return refreshed;
   } on AppError catch (error) {
-    if (error.type == .network || error.type == .timeout) return user;
+    if (error.type == .network ||
+        error.type == .socket ||
+        error.type == .timeout) {
+      return user;
+    }
     rethrow;
   }
 }

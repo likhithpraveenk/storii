@@ -18,9 +18,12 @@ import 'package:storii/features/downloads/logic/downloads_notification_service.d
 import 'package:storii/features/player/logic/audio_handler.dart';
 import 'package:storii/features/player/logic/audio_providers.dart';
 import 'package:storii/features/player/logic/just_audio_player.dart';
+import 'package:storii/features/player/logic/queue_providers.dart';
 import 'package:storii/l10n/gen/l10n.dart';
 
 late final AppLinks appLinks;
+
+final appStarted = Completer<void>();
 late AppLocalizations l10n;
 
 Future<void> setupGlobals({Locale? locale}) async {
@@ -108,6 +111,10 @@ Future<AppAudioHandler> setupAudioService(ProviderContainer container) async {
       loadChildren: autoBrowser.loadChildren,
       playItem: autoPlayback.playItem,
       searchFn: autoBrowser.search,
+      restoreLastPlayed: () async {
+        await appStarted.future;
+        await container.read(queueProvider.notifier).playLastPlayed();
+      },
     ),
     config: AudioServiceConfig(
       androidNotificationChannelId: 'com.likhithpraveenk.storii.playback',

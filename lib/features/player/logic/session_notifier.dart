@@ -14,6 +14,7 @@ import 'package:storii/features/player/logic/play_request_params.dart';
 import 'package:storii/features/player/logic/session_extensions.dart';
 import 'package:storii/shared/helpers/app_error.dart';
 import 'package:storii/shared/helpers/extensions.dart';
+import 'package:storii/shared/helpers/ref_extensions.dart';
 import 'package:storii/storage/local/session_store.dart';
 
 part 'session_notifier.g.dart';
@@ -67,7 +68,7 @@ class SessionNotifier extends _$SessionNotifier {
     }
 
     Duration currentOffset = Duration.zero;
-    final mediaProgress = await ref.read(
+    final mediaProgress = await ref.readLoaded(
       mediaProgressFromMapProvider(item.id, episodeId).future,
     );
     final progress = _latestProgress(mediaProgress, item.userMediaProgress);
@@ -158,7 +159,11 @@ class SessionNotifier extends _$SessionNotifier {
           ),
         );
       } on AppError catch (error) {
-        if (error.type != .network && error.type != .timeout) rethrow;
+        if (error.type != .network &&
+            error.type != .socket &&
+            error.type != .timeout) {
+          rethrow;
+        }
         await _savePosition(session, position, closing: closing);
         rethrow;
       }
